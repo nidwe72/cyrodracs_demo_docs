@@ -5,7 +5,7 @@ covers:
     - src/test/java/demo/SeedTests.java
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
 verified:
-  cyrodracs_demo: 128ad98
+  cyrodracs_demo: 277d1e5
 ---
 
 # Known limits
@@ -13,8 +13,8 @@ verified:
 The demo shows what the framework can do, and also where it stops today.
 Its menu has a page "What the framework does not do (yet)" (code `limits`)
 that lists the known gaps; the text lives in the dump `db/demo.sql`, and
-`SeedTests` checks that it holds 19 numbered gaps. This page repeats the
-list.
+`SeedTests` checks that it holds 18 numbered gaps (1 to 19 without 16).
+This page repeats the list.
 Tests that pin a gap say so ("pins gap 11"), so they fail, and explain
 themselves, once it is fixed.
 
@@ -33,15 +33,20 @@ themselves, once it is fixed.
 13. Computed values come only from entity code or dotted paths like country.callingCode; templates see only stored attributes.
 14. Some old configuration types are left over in older databases (not in this demo).
 15. A framework migration script can wait for an application script the demo does not have; the demo's database tool works around it.
-16. Two new records that break a unique rule together are not caught before the database sees them.
+
+<!-- gap 16 is closed; the numbers stay -->
+
 17. Records that point at each other in a circle break their labels; the demo forbids such circles with a rule (an organisation cannot be part of itself or of its own members).
 18. A unique rule over several columns needs explicit column names, or the save check skips it.
 19. The menu shows five levels: a list or group nested deeper is in the configuration but not in the menu (the framework's own tests nest one that deep).
 
-Gap 16 does not occur: `UniqueConstraintSaveTest` shows that two pending
-records of one save that break a unique rule together are refused (see
-{doc}`tests`). The limits page still lists it; it is taken off there and
-here together.
+Gap 16 ("two new records that break a unique rule together are not
+caught before the database sees them") is closed: it does not occur.
+`UniqueConstraintSaveTest` shows that two pending records of one save that
+break a unique rule together are refused (see {doc}`tests`), so phase DF3
+took it off the limits page and this page. The other gaps keep their
+numbers, so tests and notes that name a gap ("gap 17", "gap 19") stay
+right.
 
 The gaps are framework gaps, fixed in the framework after the playground
 (the open list in the framework's spec `frameworkSeparation.md`). When one

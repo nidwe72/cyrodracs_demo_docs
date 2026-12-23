@@ -5,7 +5,7 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs_demo: 128ad98
+  cyrodracs_demo: 277d1e5
 ---
 
 # The database dump
@@ -87,8 +87,9 @@ A new framework `V` script reaches every demo database by itself, because
 `db/demo-db.sh build` applies the `V` scripts newer than the dump's ledger.
 To keep the dump current, write it back once the script is in:
 `db/demo-db.sh build` into a scratch file, `db/demo-db.sh dump` from it,
-commit `db/demo.sql`. Nothing warns yet when the dump lags behind the
-newest `V` script.
+commit `db/demo.sql`. The framework gate (`cyrodracs/tools/gate.sh`, step
+"demo dump ledger") warns when the dump's ledger lacks a `V` script the
+framework has: a note, red only with an explicit `--strict`.
 
 A framework `.py` script needs the number before it in the ledger; when
 that number is an application script the demo does not have, `build`
