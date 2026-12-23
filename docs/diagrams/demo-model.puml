@@ -1,0 +1,143 @@
+@startuml demo-model
+' The demo's entity classes - source of truth: cyrodracs_demo, package demo.model
+' Shown on model.md; update it with the model.
+!include style.iuml
+
+class Contact {
+  id : Long
+  kind : ContactKind
+  name : String
+  firstName : String
+  lastName : String
+  birthDate : LocalDate
+  organisationName : String
+  foundedYear : Integer
+  closedYear : Integer
+  website : String
+  email : String
+  newsletter : Boolean
+  active : Boolean
+  note : String
+  createdAt : LocalDateTime
+}
+
+class Address {
+  id : Long
+  type : AddressType
+  street : String
+  postalCode : String
+  city : String
+  fromYear : Integer
+  toYear : Integer
+  primaryAddress : Boolean
+  latitude : Double
+  longitude : Double
+}
+
+class PhoneNumber {
+  id : Long
+  type : PhoneType
+  number : String
+  preferred : Boolean
+}
+
+class Country {
+  id : Long
+  code : String
+  name : String
+  callingCode : String
+  euMember : Boolean
+}
+
+class Tag {
+  id : Long
+  name : String
+  description : String
+}
+
+class Contact2Tag {
+  id : Long
+  note : String
+}
+
+class Employment {
+  id : Long
+  jobTitle : String
+  type : EmploymentType
+  fromMonth : YearMonth
+  toMonth : YearMonth
+  workloadPercent : Integer
+}
+
+class EventSeries {
+  id : Long
+  name : String
+  description : String
+}
+
+class Event {
+  id : Long
+  year : Integer
+  eventDate : LocalDate
+  startTime : LocalTime
+  endTime : LocalTime
+  capacity : Integer
+  priceKind : PriceKind
+  price : BigDecimal
+  maxPrice : BigDecimal
+  description : String
+}
+
+class Registration {
+  id : Long
+  registeredAt : LocalDateTime
+  paid : Boolean
+  rating : Integer
+  comment : String
+}
+
+enum ContactKind <<enum>> {
+  PERSON
+  ORGANISATION
+}
+enum AddressType <<enum>> {
+  HOME
+  WORK
+  POSTAL
+  OTHER
+}
+enum PhoneType <<enum>> {
+  MOBILE
+  LANDLINE
+  FAX
+}
+enum EmploymentType <<enum>> {
+  EMPLOYEE
+  FREELANCER
+  INTERN
+  VOLUNTEER
+}
+enum PriceKind <<enum>> {
+  FREE
+  FIXED
+  RANGE
+}
+
+Contact "*" --> Contact : partOf
+Contact "*" --> Country : nationality
+Address "*" --> Contact : contact
+Address "*" --> Country : country
+PhoneNumber "*" --> Contact : contact
+PhoneNumber "*" --> Country : country
+Contact2Tag "*" --> Contact : contact
+Contact2Tag "*" --> Tag : tag
+Employment "*" --> Contact : employee
+Employment "*" --> Contact : employer
+Employment "*" --> Address : workplace
+EventSeries "*" --> Contact : organiser
+Event "*" --> EventSeries : series
+Event "*" --> Address : venue
+Registration "*" --> Event : event
+Registration "*" --> Contact : attendee
+
+@enduml

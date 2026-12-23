@@ -1,0 +1,48 @@
+---
+covers:
+  cyrodracs_demo:
+    - db/demo.sql
+    - src/test/java/demo/SeedTests.java
+    - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
+verified:
+  cyrodracs_demo: 128ad98
+---
+
+# Known limits
+
+The demo shows what the framework can do, and also where it stops today.
+Its menu has a page "What the framework does not do (yet)" (code `limits`)
+that lists the known gaps; the text lives in the dump `db/demo.sql`, and
+`SeedTests` checks that it holds 19 numbered gaps. This page repeats the
+list.
+Tests that pin a gap say so ("pins gap 11"), so they fail, and explain
+themselves, once it is fixed.
+
+1. A name with & or ' shows as `&amp;` or `&#39;` in lists, tables and selects (try Berger & Söhne).
+2. Labels on forms are the element codes: there is no label field yet, so the codes are short words.
+3. Multiple selections (MULTI_SELECT, CHECKBOX_GROUP) have no options and cannot bind to a collection.
+4. The date range picker binds to one text field, not to a from and a to attribute.
+5. A list value in a filter (IN with a list from an expression) gives an empty filter without an error.
+6. There is no form page in the menu, and a static page like this one is plain text.
+7. Decimal numbers keep their value but not their scale: 12.50 comes back as 12.5.
+8. Moments and times with a time zone have no storage rule yet (dates and clock times do).
+9. The slider and the rating have fixed ranges (0 to 100, 1 to 5); an untouched slider saves 0, and a rating cannot be cleared.
+10. List filters know no "today": a list cannot show "everything after today".
+11. A new form shows no default values and starts every checkbox unticked: a new contact is saved as inactive unless you tick Active, and an untouched workload saves 0.
+12. Delete does not cascade: delete children before their parent. A record that others still use cannot be deleted (try deleting Austria).
+13. Computed values come only from entity code or dotted paths like country.callingCode; templates see only stored attributes.
+14. Some old configuration types are left over in older databases (not in this demo).
+15. A framework migration script can wait for an application script the demo does not have; the demo's database tool works around it.
+16. Two new records that break a unique rule together are not caught before the database sees them.
+17. Records that point at each other in a circle break their labels; the demo forbids such circles with a rule (an organisation cannot be part of itself or of its own members).
+18. A unique rule over several columns needs explicit column names, or the save check skips it.
+19. The menu shows five levels: a list or group nested deeper is in the configuration but not in the menu (the framework's own tests nest one that deep).
+
+Gap 16 does not occur: `UniqueConstraintSaveTest` shows that two pending
+records of one save that break a unique rule together are refused (see
+{doc}`tests`). The limits page still lists it; it is taken off there and
+here together.
+
+The gaps are framework gaps, fixed in the framework after the playground
+(the open list in the framework's spec `frameworkSeparation.md`). When one
+is fixed, the limits page in the dump and this page change together.

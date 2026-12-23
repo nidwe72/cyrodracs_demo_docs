@@ -1,0 +1,196 @@
+---
+covers:
+  cyrodracs_demo:
+    - pom.xml
+    - src/test/java/demo
+    - src/test/java/sciens
+    - src/test/resources/test-config.sql
+    - ui-tests/pom.xml
+    - ui-tests/run.sh
+    - ui-tests/src/test/java/demo/tests/ui
+verified:
+  cyrodracs_demo: 128ad98
+---
+
+# Tests
+
+The demo has three kinds of tests: its own tests of its rules and its seed
+(package `demo`), the framework's own Spring tests on the demo's model
+(packages `sciens.cyrodracs…`), both run by `./mvnw test`, and the browser
+tests in `ui-tests/`, a Maven project of their own.
+
+```bash
+cyrodracs_demo/tools/ensure-framework.sh && (cd cyrodracs_demo && ./mvnw test)
+cyrodracs_demo/ui-tests/run.sh
+```
+
+The framework gate `cyrodracs/tools/gate.sh` runs both on every change of
+the framework, the browser tests only in `full` (framework docs, Developer
+Guide, "Testing", "The small framework gate").
+
+## The test database
+
+The demo's tests build their own database from the dump into a temporary
+folder before any Spring context starts: the framework's test listener
+`TestDatabaseSession` from `cyrodracs-test-support`, registered in
+`src/test/resources/META-INF/services/`, runs the command that `pom.xml`
+gives it in the surefire setting `test.db.build`
+(`db/demo-db.sh build {db}`). So the tests never touch the dev database.
+
+## The demo's own tests and the test-only configuration
+
+The demo's own tests in the package `demo` start `demo.DemoApplication`:
+`DemoApplicationTests` (the framework switched on, the unique indexes,
+dates stored as ISO text), `SliceConfigurationTests` (no configuration
+issues, every expression compiles, every list, form and table opens, the
+validity rules give their messages, a new record of every form saves),
+`SeedTests` (the seed's rows per list, the delete guard on Austria, the
+seed read through the entities, the welcome and limits texts) and
+`TestConfigurationTests` (below). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
+and over three steps, in the check and in the save), and `SeedTests`
+reads every converted date column of the built database (found through
+the entities' `@Convert`) and requires the converter's ISO text, a
+date-time always with `T`. A test that pins a known bug says so in its
+name or comment ("pins gap 11", "pins FB11"), so it explains itself when
+the bug is fixed.
+
+Where no form of the demo fits a test case, the test uses a form of the
+**test-only configuration** `src/test/resources/test-config.sql`:
+`TestDatabaseSession` applies it to the test database after building it
+from the dump (surefire setting `test.config.sql`); it is never in the
+dump or the dev database. Its rows have ids from 100000 (the script
+deletes that range first and checks its row count at the end), its codes
+start with `t` and a capital letter (`tFields`, `tSearch`, `tValidity`,
+…), and its lists sit under the menu group **Framework tests**, last in
+the menu. Every expression body is one line, because the listener splits
+the script at lines ending in `;`. `TestConfigurationTests` checks the
+rows: present, every expression compiles, every form and list opens, and
+only the two config issues they are meant to raise.
+
+## Framework tests in the demo
+
+The demo also runs the framework's own Spring tests, on the demo's model
+instead of the camera model. They sit in the packages of the framework
+(`sciens.cyrodracs…`) under `src/test/java`, like in photracs, and find
+the test-only boot class `sciens.cyrodracs.CyrodracsTestApplication`:
+like an application's, it switches the framework on with
+`@EnableCyrodracs` and takes the model package `demo.model` from the
+setting. In the demo: `AppInfoQueryTest`,
+`ExpressionImportsQueryTest`, `SchemaFrameworkOnlyTest`,
+`EnableCyrodracsAloneTest` (in `sciens.enablecheck`, a boot class outside
+both packages), and the framework halves of nine tests that photracs
+keeps an app-side guard of (in `photracs.guards`):
+
+| Test | In the demo |
+|---|---|
+| `EnableCyrodracsTest` | the framework switched on once by the test-only boot class (10 entity types, 3 repositories); which packages get registered |
+| `EntityTypeRegistryTest` | the registry on the demo model: the 10 names (the link entity `CONTACT_2_TAG` among them), the name rule, class and name both ways, framework entities left out |
+| `EntityTypeNamesQueryTest` | the query `entityTypeNames`: alphabetical, equal to the registry |
+| `FrontendOperationsTest` | every GraphQL document of `cyrodracs_frontend` and `cyrodracs_demo_frontend` against the schema |
+| `MigrationsAppliedTest` | the ledger of the database built from the dump matches the `V` scripts; the `V` folder rules; the runner without an app folder agrees and refuses a ledger row without a file |
+| `SchemaDriftTest` | every mapped table and column, index and unique constraint is in the dump |
+| `SeederTypesMatchSnapshotTest` | the type seeder adds no type to a fresh build of the dump |
+| `StoredExpressionsCompileTest` | every expression of the demo and the test-only configuration compiles; an unknown getter does not; only the two intended config issues |
+| `TestDatabaseSessionTest` | the run works on a fresh build of the dump with the test-only configuration; the dump holds no test rows |
+
+Tests written for the demo (no photracs counterpart), on its model and
+forms:
+
+| Test | What it checks |
+|---|---|
+| `UniqueConstraintSaveTest` | the save refuses a duplicate for each of the four unique constraints (event: series and year; event series: organiser and name; registration: event and attendee; contact tag: contact and tag) with the message "Duplicate: an entry with the same … already exists", also for an edit; a record saved with its own values is no duplicate; two **pending** events of one new series with the same year are refused too (the rows are inserted one after the other in the save's transaction, so the check of the second sees the first) and nothing of that save is stored |
+| `DateRoundTripTest` | a date, a time and a date-time saved through the form come back in the form, show in the lists and are found by list filters (equal, ranges) as ISO text; the column filter types `DATE` and `DATETIME` |
+| `NewRecordDefaultsTest` | pins the web app's new-record gap: a new contact sent with its untouched checkbox (`active` false) is saved inactive and lands in "Needs attention"; a field not sent keeps the entity's default |
+| `ConfigIssueCodesTest` | the config issue codes no other test names: a broken row each for `ORPHAN_ROW`, `WRONG_PARENT_TYPE`, `SEVERAL_ROOTS`, `INCOMPLETE_VALIDITY_RULE` is reported and the configuration still loads; `MISSING_TYPE` cannot be reached, a row whose type id names no type stops the reload (pins framework bug FB11) |
+
+The framework's Spring tests that photracs ran on the camera model moved
+to the demo in five batches (playground phases D7a–D7e), each rewritten on
+the demo's forms: config and editor; form values and rules; grids and
+parent references; selects and pickers; lists, delete guard and dotted
+paths. What they also checked of the photo app's own data stays in
+photracs (framework docs, Developer Guide, "Testing").
+
+| Test | On the demo |
+|---|---|
+| `CompileCheckServiceTest` | the expression editor's compile check: line numbers counted from the user's code, the warning when a class names another entity than the form's (`Address.class` on a `CONTACT` form); the source builder imports `demo.model` and resolves `PhoneNumber` and the enum `ContactKind` through the model's class loader |
+| `ConfigEditorBackendTest` | the config editor's mutations on views and forms built at runtime (`b3…`): values set, changed and cleared in place, older duplicate rows removed, wrong parent types and view codes used twice (`contacts`) refused, dangling references and unknown attributes reported (`nationality.noSuchAttribute` on a `CONTACT` form) |
+| `ConfigSafetyNetTest` | a broken row never stops the configuration, a change that would add a problem is rolled back, a valid one swaps in with a new version; deleting an element removes the `ReloadOnChangeOf` rows naming it (elements `employer` and `fromMonth`, as in `employmentForm`); `employmentForm`'s elements are built in the order of creation |
+| `EntityTypeNameCheckTest` | an unknown entity type name is reported at load and refused at write and over GraphQL (on `contactForm` and the first provider and renderer) |
+| `GuideFindingsTest` | on `tFields`: a rule must name a boolean expression, an editability rule sees the stored record or a new record's values (`jobTitle` starting with "ok"), a broken binding is never written, a refused mutation is a bad request; a renderer without sort fields sorts by its template's paths (`contact.nationality.name`); a `ContextBinding` without values on the grid `contactForm.addresses` is hinted |
+| `FormValuesEndToEndTest` | on `tFields`: the dotted `employer.foundedYear` is loaded through the relation, follows a changed employer and is never written; on `addressForm` a blank mandatory `city` is refused; on `employmentForm` an enum (`type`) and a `YearMonth` (`fromMonth`) are saved |
+| `EditabilityTest` | on `tFields`: the stored `Editable` rows (the dotted `tEmployerFounded` locked, `tEmployerWebsite` editable on purpose), a new element starts as not editable, the editable dotted website writes through to the employer, an editability rule drops the value, a form without an editable field is hinted |
+| `ValidityRuleTest` | `addressForm`'s year rules (own message on `from`, the standard text of the cross-field rule on `to`, the founding year of the contact read from the parent), pending rows of `contactForm.addresses`, `eventForm`'s hidden `price` / `maxPrice` saved empty, `tValidity` (a rule on a dropdown, rules that crash or give no answer, a visibility rule that cannot decide), the locked `tCapacity` of `tLockedPrice`, wrong numbers as field messages, the GraphQL check, integrity warnings |
+| `VisibilityEvaluationEndToEndTest` | `employmentForm.workplace` is hidden without an employer and shows with the employer's addresses as options once one is chosen |
+| `YearPickerTypeTest` | `addressForm.from` is a `YEAR_PICKER` (read, sent over GraphQL), has no range of its own (only `addressFromYearValid` speaks) and saves a whole number |
+| `EnumOptionsTest` | the SELECT `addressForm.type` and the RADIO_GROUP `phoneNumberForm.type` get their enum's constants, other elements none, also over GraphQL |
+| `GridSurfaceResolverTest` | `contactForm.addresses` resolves to `Address` through its provider `allAddresses`, the provider-less `contactForm.phones` to its row form's `PhoneNumber`; wrong form or element codes are refused with their name; the config check variant gives null instead of failing |
+| `GridDataEndToEndTest` | `contactForm.staff` of 9 Donau Software shows its five employments in the provider's order (`fromMonth` descending) with the dotted column `employee.nationality`; an unsaved organisation has no rows |
+| `GridRowFormTest` | `contactForm.members` names `contactForm` with `GridAllowAdd` false, `staff` names `employmentForm`; the provider-less `phones` and `eventSeriesForm.events` show their rows sorted by id; a provider of another type than the row form and a table with neither give their warnings (on `phones`) |
+| `ParentReferenceTest` | the edited record's children only: plain (`phones`), two references on one form (`jobs` by employee, `staff` by employer), self (`members` by `partOf`), dotted (`eventSeriesForm.registrations` by `event.series`), nullable (`addressForm.employees` by `workplace`); an unsaved record has no rows; the server sets a new row's parent (a forged contact is ignored) and the new parent of pending rows; the config warnings and hints of a wrong, unknown or dotted reference and of a binding on it; a pending row of a table without reference is refused before anything is saved |
+| `PendingChildrenSaveTest` | a new event series is saved with two pending events, and with a pending event that has a pending registration (three levels); a pending event whose venue is not an address of the new series' organiser is refused before anything is saved |
+| `ReadOnlyGridTest` | the five read-only tables (`contactForm.registrations`, `eventSeriesForm.registrations`, `addressForm.employees`, `countryForm.addresses`, `countryForm.citizens`) refuse a delete and a row added pending or with a parent link |
+| `FilteredEntitySelectEndToEndTest` | `employmentForm`: `employee` and `employer` offer the 30 persons and the 10 organisations (providers with a fixed filter); `workplace` offers only the chosen employer's addresses (the filter class of `addressesOfEmployer`) and none without employer; an employment saves with such an address or without one, and is refused with another employer's address or without its mandatory job title or employer; on `tFilterValues` a filter value from a `SCALAR_VALUE` snippet sees no form when its provider has no filter class (pins framework bug FB10), on `tListValue` a `LIST_VALUE` for `IN` gives no rows (pins the gap) |
+| `LockedSelectEvaluationTest` | `employmentForm` as opened from `contactForm.staff`, the employer locked: shown as text with no option list (stored, missing, empty), the open `employee` select still gets its options and the locked employer still filters `workplace`; without the lock the employer gets its options |
+| `SearchableSelectTest` | on `tSearch`: `tAnyCountry` over the 249 countries is searched by typing (any case, trimmed, `%` and `_` literal, at most 50 a page, also over GraphQL), `tAnyTag` keeps its plain list of 6; `tCountryBare`, whose renderer has no search fields, is hinted until it gets one; the unsaved employer filters `employmentForm.workplace` |
+| `PickerCandidatesEndToEndTest` | the column pickers of `contactForm.staff` (9 Donau Software): `employee` and `workplace` offer only the values of the table's rows, narrowed by the other columns' filters but not by their own, found by name or by the e-mail the label does not show; `employee.nationality` (`RestrictByVisibleRows` false) offers all 249 countries; `contactForm.registrations`' `event.series.organiser` walks two relations; for an unsaved organisation the pickers are empty unless pending rows name values (also through the dotted column); a string column or an unknown key is refused |
+| `ListFilterAndSortTest` | `%` and `_` in a text filter are plain text (only person 40 "a_b, Alex" has a `_`); the filter examples use every filter operator, `AND_GROUP` and `OR_GROUP` (`newsletter` 16, `attention` 9, `atEmails`, `oldOrganisations`, `germanSpeaking` with `IN`, `former`, `partTime`, `withFee`, `large`, `euCountries`), user filters `>=` and `<=` on `workloadPercent`; `employments.employer` and `registrations.event` (a renderer without sort fields, over two relations) sort by the text they show; the shown-text sort fields of a renderer with two sort keys (`eventCaption`), without any (`addressCaption`, sections and the inverted section skipped) and over two relations (`eventWithOrganiser`) |
+| `ListViewExpressionFilterTest` | the test list `tExpressionProviderList` on `addressesOfEmployer` (only an expression filter) shows all 45 addresses; expression conditions are left out of a list view's filter, an emptied group disappears |
+| `EnumValuesServiceTest` | the ENUM column `type` of `employments`: all four employment types without a filter, only those of the filtered employer's rows (Donau: EMPLOYEE; Nordlicht: EMPLOYEE, FREELANCER; the chess federation: all four), pending values added in declaration order, an unknown pending value dropped |
+| `DeleteGuardTest` | deleting the Alpine Hiking Association (4) from `contacts` is refused naming six referrer kinds, its member among them (the same type); Austria (14) from `countries` names three kinds with the "…" form; the workplace address 17 is refused in the grid `contactForm.addresses`; a new organisation with a pending phone is refused until the phone is deleted in `contactForm.phones`, then deleted |
+| `ViewNodeAllowAddTest` | the filtered lists (`persons`, `organisations`, the filter examples, `euCountries`) hide "+" by a `ViewNodeAllowAdd` row, the main lists have no row and keep it |
+| `PendingDotPathResolverServiceTest` | pending rows of `contactForm.staff` (`EMPLOYMENT`): the direct column `employee`, the related column `employee.nationality` ("Austria (AT)"), two rows in one call, no id, a row without the first segment, no renderer, the table scope; `REGISTRATION`'s `event.series.organiser` over two relations |
+
+All of them build their rows at runtime and delete them afterwards; the
+tests that save records go through `DataFormSaveService` and delete new
+records or put changed ones back.
+
+## Browser tests
+
+The demo has its own browser tests, like photracs' `photracs_tests_ui`,
+but in a folder of the backend repo: `cyrodracs_demo/ui-tests/`. It is a
+Maven project of its own (not a module of the demo's `pom.xml`, so
+`./mvnw test` in the demo never starts a browser) on the framework's UI
+testkit `cyrodracs-testkit`, the same release as the backend and the web
+app (`v0.3.0`); locally its own private switch
+`ui-tests/.mvn/maven.config`, which `tools/ensure-framework.sh` writes
+together with the demo's, points it at the testkit installed from
+`../cyrodracs`.
+
+```bash
+cyrodracs_demo/ui-tests/run.sh                    # all tests, prints a summary
+cyrodracs_demo/ui-tests/run.sh -- WalkThroughTest # only one class
+cyrodracs_demo/ui-tests/run.sh --help             # options (--rebuild, --keep-running, --headed)
+```
+
+`run.sh` builds the demo jar and the web app (on the library's working
+copy, with the test IDs switched on) only when their code changed, builds
+a fresh database from the dump with `db/demo-db.sh build`, applies the
+test-only configuration `src/test/resources/test-config.sql`, starts the
+backend on **8191** and the web app on **8292** (the dev app keeps 8091 /
+8384, photracs' UI tests 8181 / 8282), runs the tests headless and stops
+everything. Logs and the screenshot and trace of a failed test are in
+`ui-tests/artifacts/<run>/`.
+
+The tests: `AppLoadsTest` (every menu node, the app's name in the
+title, the seed in the contact list, the text of a static page),
+`FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
+TOGGLE, SLIDER, RATING, DATE_PICKER, TIME_PICKER and DATE_TIME_PICKER,
+also locked; each changed on a record of the seed, saved, and checked in
+what the backend stored; a time before the start is refused; a new form
+starts unticked and the slider at 0, gap 11) and `WalkThroughTest`, the
+configuration-driven walk-through of the framework's testkit (framework
+docs, Developer Guide, "Testing", "The walk-through")
+on the demo's lists, forms and tables. What the walker of framework 0.3.0
+cannot do yet is left out or pinned there, with the reason: the library
+reads the menu only 5 levels deep, so the test list `tLevel5` (level 6)
+is not shown; a new contact is not created (its mandatory fields sit
+behind the visibility rule by kind, and the walker fills no such field);
+a new registration is not searched for again (the walker filters the
+column `event.organiser` as if it were text); `contactForm.created` is
+locked on purpose (`Editable` false), which the walker's lock check
+reports as a known gap. The testkit's `Field` has no methods for check
+boxes, slider, rating and the picker dialogs yet: the demo's helper
+`Widgets` drives them (candidates for the testkit), and saves long forms
+itself, because `EntityForm.save` wheels over a table there and needs
+15 s to reach the Submit button. The menu depth is a library gap, not a
+test gap: {doc}`limits` names it as gap 19.
