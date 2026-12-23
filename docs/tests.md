@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 277d1e5
+  cyrodracs_demo: 4cbcb7a
 ---
 
 # Tests
@@ -159,8 +159,17 @@ together with the demo's, points it at the testkit installed from
 ```bash
 cyrodracs_demo/ui-tests/run.sh                    # all tests, prints a summary
 cyrodracs_demo/ui-tests/run.sh -- WalkThroughTest # only one class
-cyrodracs_demo/ui-tests/run.sh --help             # options (--rebuild, --keep-running, --headed)
+cyrodracs_demo/ui-tests/run.sh --help             # options (--rebuild, --keep-running, --headed, …)
+cyrodracs_demo/ui-tests/run.sh --build-only       # build what changed, then exit
+cyrodracs_demo/ui-tests/run.sh --no-build         # test without building
 ```
+
+`--build-only` and `--no-build` split building and testing; with
+`--ports <backend> <web>` (an own web build `.cache/web-<port>`),
+`--reports-dir` and `--run-id` two runs can test at the same time without
+sharing anything but the builds. The artifacts of the last 3 runs are
+kept (`UI_ARTIFACTS_KEEP=<n>`). Details: the framework's Developer Guide,
+"Running them" (photracs' runner, of which this one is a copy).
 
 `run.sh` builds the demo jar and the web app (on the library's working
 copy, with the test IDs switched on) only when their code changed, builds
