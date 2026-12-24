@@ -13,7 +13,7 @@ covers:
     - tools/update-lock.sh
     - start-frontend.sh
 verified:
-  cyrodracs_demo: 128ad98
+  cyrodracs_demo: 136a3da
   cyrodracs_demo_frontend: 023a37f
 ---
 
@@ -32,7 +32,8 @@ cyrodracs_demo/dev-app.sh dump     # write the dump back from the dev database
 The demo runs next to photracs' dev app (8090 / 8383) and never touches
 those ports. `start` builds the dev database `cyrodracs_db/demo.db` from
 the dump when it is missing, runs `tools/ensure-framework.sh`, builds the
-backend jar and the web app only when their code changed, runs the backend
+backend jar and the web app only when their code (for the backend also
+the installed framework jar) changed, runs the backend
 from its own copy `cyrodracs_demo/.cache/dev-backend.jar` (so builds and
 tests never touch the running jar) and serves the web app, built on the
 library's working copy. The backend's log is `cyrodracs_demo/backend.log`.
