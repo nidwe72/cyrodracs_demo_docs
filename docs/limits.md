@@ -6,7 +6,7 @@ covers:
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
     - src/test/java/sciens/cyrodracs/appconfig/LabelRenderingTest.java
 verified:
-  cyrodracs_demo: 8ccfa15
+  cyrodracs_demo: 77b30ee
 ---
 
 # Known limits
@@ -14,10 +14,10 @@ verified:
 The demo shows what the framework can do, and also where it stops today.
 Its menu has a page "What the framework does not do (yet)" (code `limits`)
 that lists the known gaps; the text lives in the dump `db/demo.sql`, and
-`SeedTests` checks that it holds 11 numbered gaps (1 to 19 without 1, 5,
-7, 11, 13, 15, 16 and 18).
+`SeedTests` checks that it holds 10 numbered gaps (1 to 17 without 1, 5,
+7, 11, 13, 15 and 16; 18 and 19 are closed too).
 This page repeats the list.
-Tests that pin a gap say so ("pins gap 19"), so they fail, and explain
+Tests that pin a gap say so ("pins gap N"), so they fail, and explain
 themselves, once it is fixed.
 
 <!-- gap 1 is closed; the numbers stay -->
@@ -52,7 +52,7 @@ themselves, once it is fixed.
 
 <!-- gap 18 is closed; the numbers stay -->
 
-19. The menu shows five levels: a list or group nested deeper is in the configuration but not in the menu (the framework's own tests nest one that deep).
+<!-- gap 19 is closed; the numbers stay -->
 
 Gaps 1 ("a name with & or ' shows as `&amp;` or `&#39;`") and 13
 ("templates see only stored attributes") are fixed: every label runs its
@@ -93,12 +93,18 @@ so `EventSeries` has no explicit column names any more and
 `Registration`'s rule is a unique index, both still answered with
 "Duplicate: …" (`UniqueConstraintSaveTest`, see {doc}`tests`).
 
+Gap 19 ("the menu shows five levels") is fixed: the framework serves the
+view tree and each filter also as flat lists, and the web app builds the
+trees from them, so the menu, the filter groups and the Admin config tree
+show every level; the test list `tLevel5` on level 6 is in the menu
+(`AppLoadsTest`, `DeepTreesTest`, see {doc}`tests`).
+
 Gap 16 ("two new records that break a unique rule together are not
 caught before the database sees them") is closed: it does not occur.
 `UniqueConstraintSaveTest` shows that two pending records of one save that
 break a unique rule together are refused (see {doc}`tests`), so phase DF3
 took it off the limits page and this page. The other gaps keep their
-numbers, so tests and notes that name a gap ("gap 17", "gap 19") stay
+numbers, so tests and notes that name a gap ("gap 9", "gap 17") stay
 right.
 
 The gaps are framework gaps, fixed in the framework after the playground

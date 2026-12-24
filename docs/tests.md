@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 8ccfa15
+  cyrodracs_demo: 77b30ee
 ---
 
 # Tests
@@ -53,7 +53,7 @@ and over three steps, in the check and in the save), and `SeedTests`
 reads every converted date column of the built database (found through
 the entities' `@Convert`) and requires the converter's ISO text, a
 date-time always with `T`. A test that pins a known bug says so in its
-name or comment ("pins gap 19"), so it explains itself when
+name or comment ("pins gap N"), so it explains itself when
 the bug is fixed.
 
 Where no form of the demo fits a test case, the test uses a form of the
@@ -100,6 +100,7 @@ forms:
 
 | Test | What it checks |
 |---|---|
+| `DeepTreesTest` | menus and filter groups of any depth (gap 19, closed in BF6): through GraphQL the flat list `viewNodes` holds `tLevel5` on level 6 (its `parentId` chain), a node comes before its children, and the nested `viewTree` still has the same top level; the test provider `tDeepFilter` comes as `filterNodes` six groups deep with its condition, and its list `tDeepFilterList` finds the 10 organisations |
 | `UniqueConstraintSaveTest` | the save refuses a duplicate for each of the four unique rules (event: series and year; event series: organiser and name, without explicit column names; registration: event and attendee, a unique index; contact tag: contact and tag) with the message "Duplicate: an entry with the same … already exists", also for an edit (gap 18, closed in BF5); a record saved with its own values is no duplicate; **pending** rows that break a rule together are refused too: two events of one new series with the same year, two events of the stored series in one year or one in a stored event's year, two registrations of one person for a stored event (the rows are inserted one after the other in the save's transaction, so the check of the second sees the first) and nothing of that save is stored |
 | `DateRoundTripTest` | a date, a time and a date-time saved through the form come back in the form, show in the lists and are found by list filters (equal, ranges) as ISO text; the column filter types `DATE` and `DATETIME` |
 | `NewRecordDefaultsTest` | a new record keeps the entity's defaults (gap 11, closed in BF4): `dataFormDefaults` gives a new contact `active` true and `newsletter` false, a new employment a workload of 100 and a new registration no rating; a contact saved with only kind, last name and e-mail (what the web app sends when nothing else was touched) is active and not in "Needs attention"; an unticked Active is saved false and the contact needs attention; a field not sent keeps the entity's default |
@@ -184,7 +185,8 @@ backend on **8191** and the web app on **8292** (the dev app keeps 8091 /
 everything. Logs and the screenshot and trace of a failed test are in
 `ui-tests/artifacts/<run>/`.
 
-The tests: `AppLoadsTest` (every menu node, the app's name in the
+The tests: `AppLoadsTest` (every menu node at every depth, the list
+`tLevel5` on level 6 too, the app's name in the
 title, the seed in the contact list, the text of a static page),
 `FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
 TOGGLE, SLIDER, RATING, DATE_PICKER, TIME_PICKER and DATE_TIME_PICKER,
@@ -196,9 +198,7 @@ a tap on the current star clears the rating and saves it empty) and
 configuration-driven walk-through of the framework's testkit (framework
 docs, Developer Guide, "Testing", "The walk-through")
 on the demo's lists, forms and tables. What the walker of framework 0.3.0
-cannot do yet is left out or pinned there, with the reason: the library
-reads the menu only 5 levels deep, so the test list `tLevel5` (level 6)
-is not shown; a new contact is not created (its mandatory fields sit
+cannot do yet is left out or pinned there, with the reason: a new contact is not created (its mandatory fields sit
 behind the visibility rule by kind, and the walker fills no such field);
 a new registration is not searched for again (the walker filters the
 column `event.organiser` as if it were text); `contactForm.created` is
@@ -207,5 +207,6 @@ reports as a known gap. The testkit's `Field` has no methods for check
 boxes, slider, rating and the picker dialogs yet: the demo's helper
 `Widgets` drives them (candidates for the testkit), and saves long forms
 itself, because `EntityForm.save` wheels over a table there and needs
-15 s to reach the Submit button. The menu depth is a library gap, not a
-test gap: {doc}`limits` names it as gap 19.
+15 s to reach the Submit button. Since the library builds the menu from
+the flat list of view nodes (gap 19 closed), the walk-through also walks
+`tLevel5`.
