@@ -6,7 +6,7 @@ covers:
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
     - src/test/java/sciens/cyrodracs/appconfig/LabelRenderingTest.java
 verified:
-  cyrodracs_demo: 5f5fa20
+  cyrodracs_demo: 8ccfa15
 ---
 
 # Known limits
@@ -14,8 +14,8 @@ verified:
 The demo shows what the framework can do, and also where it stops today.
 Its menu has a page "What the framework does not do (yet)" (code `limits`)
 that lists the known gaps; the text lives in the dump `db/demo.sql`, and
-`SeedTests` checks that it holds 13 numbered gaps (1 to 19 without 1, 5,
-11, 13, 15 and 16).
+`SeedTests` checks that it holds 11 numbered gaps (1 to 19 without 1, 5,
+7, 11, 13, 15, 16 and 18).
 This page repeats the list.
 Tests that pin a gap say so ("pins gap 19"), so they fail, and explain
 themselves, once it is fixed.
@@ -29,7 +29,9 @@ themselves, once it is fixed.
 <!-- gap 5 is closed; the numbers stay -->
 
 6. There is no form page in the menu, and a static page like this one is plain text.
-7. Decimal numbers keep their value but not their scale: 12.50 comes back as 12.5.
+
+<!-- gap 7 is closed; the numbers stay -->
+
 8. Moments and times with a time zone have no storage rule yet (dates and clock times do).
 9. The slider and the rating have fixed ranges (0 to 100, 1 to 5).
 10. List filters know no "today": a list cannot show "everything after today".
@@ -47,7 +49,9 @@ themselves, once it is fixed.
 <!-- gap 16 is closed; the numbers stay -->
 
 17. The framework does not stop records from pointing at each other in a circle (their labels still show); the demo forbids such circles with a rule (an organisation cannot be part of itself or of its own members).
-18. A unique rule over several columns needs explicit column names, or the save check skips it.
+
+<!-- gap 18 is closed; the numbers stay -->
+
 19. The menu shows five levels: a list or group nested deeper is in the configuration but not in the menu (the framework's own tests nest one that deep).
 
 Gaps 1 ("a name with & or ' shows as `&amp;` or `&#39;`") and 13
@@ -78,6 +82,16 @@ empty, and a click on the current star clears a rating.
 `NewRecordDefaultsTest` and the browser test `FormWidgetsTest` show it
 (see {doc}`tests`). The welcome page no longer asks you to tick Active on
 a new contact.
+
+Gaps 7 ("decimal numbers lose their scale: 12.50 comes back as 12.5") and
+18 ("a unique rule over several columns needs explicit column names") are
+fixed: the framework gives a decimal its column's scale when it loads a
+record and sends it to the web app as text, so the price of event 2 shows
+as 12.50 (`SeedTests`, `SliceConfigurationTests`); the save check maps a
+unique rule's columns through the metamodel and also reads unique indexes,
+so `EventSeries` has no explicit column names any more and
+`Registration`'s rule is a unique index, both still answered with
+"Duplicate: …" (`UniqueConstraintSaveTest`, see {doc}`tests`).
 
 Gap 16 ("two new records that break a unique rule together are not
 caught before the database sees them") is closed: it does not occur.

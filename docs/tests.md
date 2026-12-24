@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 5f5fa20
+  cyrodracs_demo: 8ccfa15
 ---
 
 # Tests
@@ -46,7 +46,8 @@ issues, every expression compiles, every list, form and table opens (a
 new record of every form loads its defaults first), the
 validity rules give their messages, a new record of every form saves),
 `SeedTests` (the seed's rows per list, the delete guard on Austria, the
-seed read through the entities, the welcome and limits texts) and
+seed read through the entities (event 2's price is 12.50 with its
+scale: gap 7, closed in BF5), the welcome and limits texts) and
 `TestConfigurationTests` (below). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
 and over three steps, in the check and in the save), and `SeedTests`
 reads every converted date column of the built database (found through
@@ -99,7 +100,7 @@ forms:
 
 | Test | What it checks |
 |---|---|
-| `UniqueConstraintSaveTest` | the save refuses a duplicate for each of the four unique constraints (event: series and year; event series: organiser and name; registration: event and attendee; contact tag: contact and tag) with the message "Duplicate: an entry with the same … already exists", also for an edit; a record saved with its own values is no duplicate; two **pending** events of one new series with the same year are refused too (the rows are inserted one after the other in the save's transaction, so the check of the second sees the first) and nothing of that save is stored |
+| `UniqueConstraintSaveTest` | the save refuses a duplicate for each of the four unique rules (event: series and year; event series: organiser and name, without explicit column names; registration: event and attendee, a unique index; contact tag: contact and tag) with the message "Duplicate: an entry with the same … already exists", also for an edit (gap 18, closed in BF5); a record saved with its own values is no duplicate; **pending** rows that break a rule together are refused too: two events of one new series with the same year, two events of the stored series in one year or one in a stored event's year, two registrations of one person for a stored event (the rows are inserted one after the other in the save's transaction, so the check of the second sees the first) and nothing of that save is stored |
 | `DateRoundTripTest` | a date, a time and a date-time saved through the form come back in the form, show in the lists and are found by list filters (equal, ranges) as ISO text; the column filter types `DATE` and `DATETIME` |
 | `NewRecordDefaultsTest` | a new record keeps the entity's defaults (gap 11, closed in BF4): `dataFormDefaults` gives a new contact `active` true and `newsletter` false, a new employment a workload of 100 and a new registration no rating; a contact saved with only kind, last name and e-mail (what the web app sends when nothing else was touched) is active and not in "Needs attention"; an unticked Active is saved false and the contact needs attention; a field not sent keeps the entity's default |
 | `LabelRenderingTest` | one label template gives the same text in all six places a label appears: the list column (`tLabelList`), the table column (form `tLabels`), the select and its shown value, the column picker and a pending table row; Berger & Söhne and O'Neill Consulting show without HTML escaping, a section over `false` (newsletter) is hidden, a method of the entity (`displayName`) and `{{id}}` work, two organisations that are part of each other (written directly, the rule `partOfNoCycle` would refuse it; rolled back) show their labels; a null value in a variable tag renders as empty text in every place, also behind a null reference, and a section over it is empty (BF1b) |

@@ -3,7 +3,7 @@ covers:
   cyrodracs_demo:
     - src/main/java/demo/model
 verified:
-  cyrodracs_demo: 128ad98
+  cyrodracs_demo: 8ccfa15
 ---
 
 # The model
@@ -64,6 +64,12 @@ Dates and clock times are stored as ISO text: a date `1990-04-01`, a time
 always with `T`, and the employment months as `YYYY-MM`. The four unique
 rules over several columns (`uk_contact_2_tag_contact_tag`,
 `uk_event_series_year`, `uk_event_series_organiser_name`,
-`uk_registration_event_attendee`) are `@UniqueConstraint`s with a name and
-explicit column names; the dump holds their unique indexes (see
-{doc}`data`).
+`uk_registration_event_attendee`) have a name; three are
+`@UniqueConstraint`s, the registration's is a unique `@Index`. The two
+columns of the event series' rule have no explicit names (their default
+names `organiser_id` and `name` are the physical ones), the others carry
+explicit names; the framework's save check finds them either way. The dump
+holds their unique indexes (see {doc}`data`). The prices
+(`Event.price`, `maxPrice`) are `BigDecimal` in a `numeric(38,2)` column:
+SQLite stores 12.50 as the number 12.5, and the framework gives it its
+scale back when it loads the record.

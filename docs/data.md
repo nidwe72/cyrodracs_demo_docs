@@ -5,7 +5,7 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs_demo: 5f5fa20
+  cyrodracs_demo: 8ccfa15
 ---
 
 # The database dump
@@ -19,7 +19,7 @@ are the dump.
 ## What the dump holds
 
 - **Schema:** the ten entity tables (see {doc}`model`) with the unique
-  indexes of their `@UniqueConstraint`s, the framework's tables and the
+  indexes of their unique rules, the framework's tables and the
   configuration types.
 - **Configuration:** 10 forms, 22 entity providers, 7 renderers, 31
   expressions, and the menu: a welcome page with a short tour for
@@ -70,8 +70,11 @@ case:
    columns.
 3. It adds the unique indexes of the entities' `@UniqueConstraint`
    annotations that are still missing (Hibernate's update does not create
-   them in SQLite). Every constraint needs a `name` and columns with
-   explicit `@Column(name = …)` / `@JoinColumn(name = …)` names.
+   them in SQLite). Every constraint needs a `name` and its
+   `columnNames` must be the physical column names (explicit
+   `@Column(name = …)` / `@JoinColumn(name = …)` or the default names).
+   A unique `@Index` (the registration's rule) is not added by this step;
+   the dump already holds its index.
 4. It dumps the temporary database to `db/demo.sql.new` and shows the
    difference to `db/demo.sql`. Keep it (`--keep`, or "y" on a terminal)
    or drop it (`--drop`); without either, `db/demo.sql.new` stays for a
