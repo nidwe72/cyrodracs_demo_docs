@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 4cbcb7a
+  cyrodracs_demo: 2c3be25
 ---
 
 # Tests
@@ -101,6 +101,7 @@ forms:
 | `UniqueConstraintSaveTest` | the save refuses a duplicate for each of the four unique constraints (event: series and year; event series: organiser and name; registration: event and attendee; contact tag: contact and tag) with the message "Duplicate: an entry with the same … already exists", also for an edit; a record saved with its own values is no duplicate; two **pending** events of one new series with the same year are refused too (the rows are inserted one after the other in the save's transaction, so the check of the second sees the first) and nothing of that save is stored |
 | `DateRoundTripTest` | a date, a time and a date-time saved through the form come back in the form, show in the lists and are found by list filters (equal, ranges) as ISO text; the column filter types `DATE` and `DATETIME` |
 | `NewRecordDefaultsTest` | pins the web app's new-record gap: a new contact sent with its untouched checkbox (`active` false) is saved inactive and lands in "Needs attention"; a field not sent keeps the entity's default |
+| `LabelRenderingTest` | one label template gives the same text in all six places a label appears: the list column (`tLabelList`), the table column (form `tLabels`), the select and its shown value, the column picker and a pending table row; Berger & Söhne and O'Neill Consulting show without HTML escaping, a section over `false` (newsletter) is hidden, a method of the entity (`displayName`) and `{{id}}` work, two organisations that are part of each other (written directly, the rule `partOfNoCycle` would refuse it; rolled back) show their labels; a null value in a variable tag throws in every place, a section over it is empty (the null behaviour is pinned) |
 | `ConfigIssueCodesTest` | the config issue codes no other test names: a broken row each for `ORPHAN_ROW`, `WRONG_PARENT_TYPE`, `SEVERAL_ROOTS`, `INCOMPLETE_VALIDITY_RULE` is reported and the configuration still loads; `MISSING_TYPE` cannot be reached, a row whose type id names no type stops the reload (pins framework bug FB11) |
 
 The framework's Spring tests that photracs ran on the camera model moved

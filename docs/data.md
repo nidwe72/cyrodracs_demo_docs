@@ -5,7 +5,7 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs_demo: 277d1e5
+  cyrodracs_demo: 2c3be25
 ---
 
 # The database dump
