@@ -5,7 +5,7 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs_demo: 136a3da
+  cyrodracs_demo: cb605d9
 ---
 
 # The database dump
@@ -21,7 +21,7 @@ are the dump.
 - **Schema:** the ten entity tables (see {doc}`model`) with the unique
   indexes of their `@UniqueConstraint`s, the framework's tables and the
   configuration types.
-- **Configuration:** 10 forms, 22 entity providers, 7 renderers, 32
+- **Configuration:** 10 forms, 22 entity providers, 7 renderers, 31
   expressions, and the menu: a welcome page with a short tour for
   administrators, the limits page (see {doc}`limits`), the groups
   **Contacts** and **Events**, each with its filter examples, and
