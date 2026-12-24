@@ -201,10 +201,10 @@ on the demo's lists, forms and tables. Nothing is left out for the
 walker's sake: it creates a new contact (it fills the person's fields
 once the kind shows them), finds a new registration through the filter
 of its event column, and accepts `contactForm.created`, locked on purpose
-(`Editable` false); the suite lists no known gap. The testkit's `Field` has no methods for check
-boxes, slider, rating and the picker dialogs yet: the demo's helper
-`Widgets` drives them (candidates for the testkit), and saves long forms
-itself, because `EntityForm.save` wheels over a table there and needs
-15 s to reach the Submit button. Since the library builds the menu from
+(`Editable` false); the suite lists no known gap. `FormWidgetsTest`
+drives the widgets through the demo's helper `Widgets`; the testkit's
+`Field` has the same methods since framework 0.4.0, and the demo moves to
+them with that release (until then its browser tests must compile on
+the released testkit 0.3.0). Since the library builds the menu from
 the flat list of view nodes (gap 19 closed), the walk-through also walks
 `tLevel5`.
