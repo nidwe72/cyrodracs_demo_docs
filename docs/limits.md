@@ -6,7 +6,7 @@ covers:
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
     - src/test/java/sciens/cyrodracs/appconfig/LabelRenderingTest.java
 verified:
-  cyrodracs_demo: 374c7f0
+  cyrodracs_demo: 5f5fa20
 ---
 
 # Known limits
@@ -14,10 +14,10 @@ verified:
 The demo shows what the framework can do, and also where it stops today.
 Its menu has a page "What the framework does not do (yet)" (code `limits`)
 that lists the known gaps; the text lives in the dump `db/demo.sql`, and
-`SeedTests` checks that it holds 14 numbered gaps (1 to 19 without 1, 5,
-13, 15 and 16).
+`SeedTests` checks that it holds 13 numbered gaps (1 to 19 without 1, 5,
+11, 13, 15 and 16).
 This page repeats the list.
-Tests that pin a gap say so ("pins gap 11"), so they fail, and explain
+Tests that pin a gap say so ("pins gap 19"), so they fail, and explain
 themselves, once it is fixed.
 
 <!-- gap 1 is closed; the numbers stay -->
@@ -31,9 +31,11 @@ themselves, once it is fixed.
 6. There is no form page in the menu, and a static page like this one is plain text.
 7. Decimal numbers keep their value but not their scale: 12.50 comes back as 12.5.
 8. Moments and times with a time zone have no storage rule yet (dates and clock times do).
-9. The slider and the rating have fixed ranges (0 to 100, 1 to 5); an untouched slider saves 0, and a rating cannot be cleared.
+9. The slider and the rating have fixed ranges (0 to 100, 1 to 5).
 10. List filters know no "today": a list cannot show "everything after today".
-11. A new form shows no default values and starts every checkbox unticked: a new contact is saved as inactive unless you tick Active, and an untouched workload saves 0.
+
+<!-- gap 11 is closed; the numbers stay -->
+
 12. Delete does not cascade: delete children before their parent. A record that others still use cannot be deleted (try deleting Austria).
 
 <!-- gap 13 is closed; the numbers stay -->
@@ -64,6 +66,18 @@ and a mismatch between a list expression and its operator is a config
 warning; the framework's migration runner applies the one script that
 waited for photracs' script 0066 without it, so `db/demo-db.sh` needs no
 workaround any more (`MigrationsAppliedTest`, see {doc}`tests`).
+
+Gap 11 ("a new form shows no default values and starts every checkbox
+unticked") and the second half of gap 9 ("an untouched slider saves 0,
+and a rating cannot be cleared") are fixed: a new form starts with the
+record's own defaults (the framework's query `dataFormDefaults` reads
+them from a fresh entity), so a new contact is active and a new
+employment starts at 100 %; a field you do not touch is not sent and
+keeps its default, an untouched check box without a default is saved
+empty, and a click on the current star clears a rating.
+`NewRecordDefaultsTest` and the browser test `FormWidgetsTest` show it
+(see {doc}`tests`). The welcome page no longer asks you to tick Active on
+a new contact.
 
 Gap 16 ("two new records that break a unique rule together are not
 caught before the database sees them") is closed: it does not occur.

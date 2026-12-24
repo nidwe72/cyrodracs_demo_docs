@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 374c7f0
+  cyrodracs_demo: 5f5fa20
 ---
 
 # Tests
@@ -42,7 +42,8 @@ gives it in the surefire setting `test.db.build`
 The demo's own tests in the package `demo` start `demo.DemoApplication`:
 `DemoApplicationTests` (the framework switched on, the unique indexes,
 dates stored as ISO text), `SliceConfigurationTests` (no configuration
-issues, every expression compiles, every list, form and table opens, the
+issues, every expression compiles, every list, form and table opens (a
+new record of every form loads its defaults first), the
 validity rules give their messages, a new record of every form saves),
 `SeedTests` (the seed's rows per list, the delete guard on Austria, the
 seed read through the entities, the welcome and limits texts) and
@@ -51,7 +52,7 @@ and over three steps, in the check and in the save), and `SeedTests`
 reads every converted date column of the built database (found through
 the entities' `@Convert`) and requires the converter's ISO text, a
 date-time always with `T`. A test that pins a known bug says so in its
-name or comment ("pins gap 11"), so it explains itself when
+name or comment ("pins gap 19"), so it explains itself when
 the bug is fixed.
 
 Where no form of the demo fits a test case, the test uses a form of the
@@ -100,7 +101,7 @@ forms:
 |---|---|
 | `UniqueConstraintSaveTest` | the save refuses a duplicate for each of the four unique constraints (event: series and year; event series: organiser and name; registration: event and attendee; contact tag: contact and tag) with the message "Duplicate: an entry with the same … already exists", also for an edit; a record saved with its own values is no duplicate; two **pending** events of one new series with the same year are refused too (the rows are inserted one after the other in the save's transaction, so the check of the second sees the first) and nothing of that save is stored |
 | `DateRoundTripTest` | a date, a time and a date-time saved through the form come back in the form, show in the lists and are found by list filters (equal, ranges) as ISO text; the column filter types `DATE` and `DATETIME` |
-| `NewRecordDefaultsTest` | pins the web app's new-record gap: a new contact sent with its untouched checkbox (`active` false) is saved inactive and lands in "Needs attention"; a field not sent keeps the entity's default |
+| `NewRecordDefaultsTest` | a new record keeps the entity's defaults (gap 11, closed in BF4): `dataFormDefaults` gives a new contact `active` true and `newsletter` false, a new employment a workload of 100 and a new registration no rating; a contact saved with only kind, last name and e-mail (what the web app sends when nothing else was touched) is active and not in "Needs attention"; an unticked Active is saved false and the contact needs attention; a field not sent keeps the entity's default |
 | `LabelRenderingTest` | one label template gives the same text in all six places a label appears: the list column (`tLabelList`), the table column (form `tLabels`), the select and its shown value, the column picker and a pending table row; Berger & Söhne and O'Neill Consulting show without HTML escaping, a section over `false` (newsletter) is hidden, a method of the entity (`displayName`) and `{{id}}` work, two organisations that are part of each other (written directly, the rule `partOfNoCycle` would refuse it; rolled back) show their labels; a null value in a variable tag renders as empty text in every place, also behind a null reference, and a section over it is empty (BF1b) |
 | `ConfigIssueCodesTest` | the config issue codes no other test names: a broken row each for `ORPHAN_ROW`, `WRONG_PARENT_TYPE`, `SEVERAL_ROOTS`, `INCOMPLETE_VALIDITY_RULE` is reported and the configuration still loads; a row whose type id names no type is reported exactly once as `MISSING_TYPE` (also under a form) and the configuration still loads; the config editor neither changes nor copies such a row, its type number stays |
 
@@ -188,7 +189,9 @@ title, the seed in the contact list, the text of a static page),
 TOGGLE, SLIDER, RATING, DATE_PICKER, TIME_PICKER and DATE_TIME_PICKER,
 also locked; each changed on a record of the seed, saved, and checked in
 what the backend stored; a time before the start is refused; a new form
-starts unticked and the slider at 0, gap 11) and `WalkThroughTest`, the
+starts with the entity's defaults, Active ticked and the slider at 100;
+a tap on the current star clears the rating and saves it empty) and
+`WalkThroughTest`, the
 configuration-driven walk-through of the framework's testkit (framework
 docs, Developer Guide, "Testing", "The walk-through")
 on the demo's lists, forms and tables. What the walker of framework 0.3.0
