@@ -197,13 +197,11 @@ a tap on the current star clears the rating and saves it empty) and
 `WalkThroughTest`, the
 configuration-driven walk-through of the framework's testkit (framework
 docs, Developer Guide, "Testing", "The walk-through")
-on the demo's lists, forms and tables. What the walker of framework 0.3.0
-cannot do yet is left out or pinned there, with the reason: a new contact is not created (its mandatory fields sit
-behind the visibility rule by kind, and the walker fills no such field);
-a new registration is not searched for again (the walker filters the
-column `event.organiser` as if it were text); `contactForm.created` is
-locked on purpose (`Editable` false), which the walker's lock check
-reports as a known gap. The testkit's `Field` has no methods for check
+on the demo's lists, forms and tables. Nothing is left out for the
+walker's sake: it creates a new contact (it fills the person's fields
+once the kind shows them), finds a new registration through the filter
+of its event column, and accepts `contactForm.created`, locked on purpose
+(`Editable` false); the suite lists no known gap. The testkit's `Field` has no methods for check
 boxes, slider, rating and the picker dialogs yet: the demo's helper
 `Widgets` drives them (candidates for the testkit), and saves long forms
 itself, because `EntityForm.save` wheels over a table there and needs
