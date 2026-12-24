@@ -6,7 +6,7 @@ covers:
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
     - src/test/java/sciens/cyrodracs/appconfig/LabelRenderingTest.java
 verified:
-  cyrodracs_demo: cb605d9
+  cyrodracs_demo: 374c7f0
 ---
 
 # Known limits
@@ -14,8 +14,8 @@ verified:
 The demo shows what the framework can do, and also where it stops today.
 Its menu has a page "What the framework does not do (yet)" (code `limits`)
 that lists the known gaps; the text lives in the dump `db/demo.sql`, and
-`SeedTests` checks that it holds 16 numbered gaps (1 to 19 without 1, 13
-and 16).
+`SeedTests` checks that it holds 14 numbered gaps (1 to 19 without 1, 5,
+13, 15 and 16).
 This page repeats the list.
 Tests that pin a gap say so ("pins gap 11"), so they fail, and explain
 themselves, once it is fixed.
@@ -25,7 +25,9 @@ themselves, once it is fixed.
 2. Labels on forms are the element codes: there is no label field yet, so the codes are short words.
 3. Multiple selections (MULTI_SELECT, CHECKBOX_GROUP) have no options and cannot bind to a collection.
 4. The date range picker binds to one text field, not to a from and a to attribute.
-5. A list value in a filter (IN with a list from an expression) gives an empty filter without an error.
+
+<!-- gap 5 is closed; the numbers stay -->
+
 6. There is no form page in the menu, and a static page like this one is plain text.
 7. Decimal numbers keep their value but not their scale: 12.50 comes back as 12.5.
 8. Moments and times with a time zone have no storage rule yet (dates and clock times do).
@@ -37,7 +39,8 @@ themselves, once it is fixed.
 <!-- gap 13 is closed; the numbers stay -->
 
 14. Some old configuration types are left over in older databases (not in this demo).
-15. A framework migration script can wait for an application script the demo does not have; the demo's database tool works around it.
+
+<!-- gap 15 is closed; the numbers stay -->
 
 <!-- gap 16 is closed; the numbers stay -->
 
@@ -52,6 +55,15 @@ shows as it is and a template may use a method such as a contact's
 `displayName`; `LabelRenderingTest` shows it in every place a label appears
 (see {doc}`tests`). Gap 17 changed with them: a circle no longer breaks
 labels, what stays is that the framework does not forbid one.
+
+Gaps 5 ("a list value in a filter gives an empty filter") and 15 ("a
+framework migration script can wait for an application script the demo
+does not have") are fixed: an "is one of" (`IN`) condition takes the list
+of its expression (VIP and Press in `FilteredEntitySelectEndToEndTest`),
+and a mismatch between a list expression and its operator is a config
+warning; the framework's migration runner applies the one script that
+waited for photracs' script 0066 without it, so `db/demo-db.sh` needs no
+workaround any more (`MigrationsAppliedTest`, see {doc}`tests`).
 
 Gap 16 ("two new records that break a unique rule together are not
 caught before the database sees them") is closed: it does not occur.

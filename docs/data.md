@@ -5,7 +5,7 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs_demo: cb605d9
+  cyrodracs_demo: 374c7f0
 ---
 
 # The database dump
@@ -90,10 +90,6 @@ To keep the dump current, write it back once the script is in:
 commit `db/demo.sql`. The framework gate (`cyrodracs/tools/gate.sh`, step
 "demo dump ledger") warns when the dump's ledger lacks a `V` script the
 framework has: a note, red only with an explicit `--strict`.
-
-A framework `.py` script needs the number before it in the ledger; when
-that number is an application script the demo does not have, `build`
-works around it (gap 15 on {doc}`limits`).
 
 ## Configuration rows are read in id order
 
