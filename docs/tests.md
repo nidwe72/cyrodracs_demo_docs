@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: ef831ca
+  cyrodracs_demo: 6d48baf
 ---
 
 # Tests
@@ -204,6 +204,10 @@ of its event column, and accepts `contactForm.created`, locked on purpose
 (`Editable` false); the suite lists no known gap. `FormWidgetsTest`
 drives the widgets through the testkit's `Field` (`isChecked`, `toggle`,
 `slideTo`, `rate`, `pickDay`, `pickTime`, `pickDayAndTime`, `clearPicker`
-and the like) and saves with `EntityForm.save`. Since the library builds the menu from
+and the like) and saves with `EntityForm.save`. `PendingChildRowTest` adds a phone
+(MOBILE) to a new contact in the table `contactForm.phones`, where it waits
+as a pending row until the contact is saved; then the backend holds the
+phone under the new contact; the test deletes both again so the walk-through
+sees the seed unchanged. Since the library builds the menu from
 the flat list of view nodes (gap 19 closed), the walk-through also walks
 `tLevel5`.
