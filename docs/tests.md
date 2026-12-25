@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 70cdf66
+  cyrodracs_demo: ef831ca
 ---
 
 # Tests
@@ -155,7 +155,7 @@ but in a folder of the backend repo: `cyrodracs_demo/ui-tests/`. It is a
 Maven project of its own (not a module of the demo's `pom.xml`, so
 `./mvnw test` in the demo never starts a browser) on the framework's UI
 testkit `cyrodracs-testkit`, the same release as the backend and the web
-app (`v0.3.0`); locally its own private switch
+app (`v0.4.0`); locally its own private switch
 `ui-tests/.mvn/maven.config`, which `tools/ensure-framework.sh` writes
 together with the demo's, points it at the testkit installed from
 `../cyrodracs`.
@@ -202,9 +202,8 @@ walker's sake: it creates a new contact (it fills the person's fields
 once the kind shows them), finds a new registration through the filter
 of its event column, and accepts `contactForm.created`, locked on purpose
 (`Editable` false); the suite lists no known gap. `FormWidgetsTest`
-drives the widgets through the demo's helper `Widgets`; the testkit's
-`Field` has the same methods since framework 0.4.0, and the demo moves to
-them with that release (until then its browser tests must compile on
-the released testkit 0.3.0). Since the library builds the menu from
+drives the widgets through the testkit's `Field` (`isChecked`, `toggle`,
+`slideTo`, `rate`, `pickDay`, `pickTime`, `pickDayAndTime`, `clearPicker`
+and the like) and saves with `EntityForm.save`. Since the library builds the menu from
 the flat list of view nodes (gap 19 closed), the walk-through also walks
 `tLevel5`.
