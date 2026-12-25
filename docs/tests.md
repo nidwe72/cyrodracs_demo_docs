@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 2dd4ffb
+  cyrodracs_demo: 70cdf66
 ---
 
 # Tests
