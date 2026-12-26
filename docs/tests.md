@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: e37de05
+  cyrodracs_demo: ba534ed
 ---
 
 # Tests
@@ -48,7 +48,12 @@ validity rules give their messages, a new record of every form saves),
 `SeedTests` (the seed's rows per list, the delete guard on Austria, the
 seed read through the entities (event 2's price is 12.50 with its
 scale: gap 7, closed in BF5), the welcome and limits texts) and
-`TestConfigurationTests` (below). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
+`TestConfigurationTests` (below) and `DisplayElementsConfigTest` (the
+form `contactOverviewForm` of the list **Contact overview**: `note` as
+ALERT WARNING, `kind` as BADGE PRIMARY, `active` as STATUS_DOT SUCCESS,
+`nationality.name` as CHIP, `name` as CARD and the editable `website`;
+the tones load, no issue, a save writes only `website`, the dotted chip
+gets its value). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
 and over three steps, in the check and in the save), and `SeedTests`
 reads every converted date column of the built database (found through
 the entities' `@Convert`) and requires the converter's ISO text, a
@@ -156,7 +161,7 @@ but in a folder of the backend repo: `cyrodracs_demo/ui-tests/`. It is a
 Maven project of its own (not a module of the demo's `pom.xml`, so
 `./mvnw test` in the demo never starts a browser) on the framework's UI
 testkit `cyrodracs-testkit`, the same release as the backend and the web
-app (`v0.5.0`); locally its own private switch
+app (`v0.6.0`); locally its own private switch
 `ui-tests/.mvn/maven.config`, which `tools/ensure-framework.sh` writes
 together with the demo's, points it at the testkit installed from
 `../cyrodracs`.
@@ -211,4 +216,10 @@ as a pending row until the contact is saved; then the backend holds the
 phone under the new contact; the test deletes both again so the walk-through
 sees the seed unchanged. Since the library builds the menu from
 the flat list of view nodes (gap 19 closed), the walk-through also walks
-`tLevel5`.
+`tLevel5`. `ConfigEditorCodedFormTest` opens the config editor on a
+list's sort field, drawn from the library's coded form
+`cyConfig_sortField`, drives it through the testkit's `Field` (the field
+from a completion, the direction from `cy:enumValues:SortDirection`),
+saves once the form's checking marker says the checks are done, and
+sets the value back. The walk-through also opens the list
+**Contact overview**, whose form shows the five display elements.

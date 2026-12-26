@@ -5,7 +5,7 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs_demo: 77b30ee
+  cyrodracs_demo: ba534ed
 ---
 
 # The database dump
@@ -21,11 +21,11 @@ are the dump.
 - **Schema:** the ten entity tables (see {doc}`model`) with the unique
   indexes of their unique rules, the framework's tables and the
   configuration types.
-- **Configuration:** 10 forms, 22 entity providers, 7 renderers, 31
+- **Configuration:** 11 forms, 22 entity providers, 7 renderers, 31
   expressions, and the menu: a welcome page with a short tour for
   administrators, the limits page (see {doc}`limits`), the groups
   **Contacts** and **Events**, each with its filter examples, and
-  **Master data**; 20 lists and 4 static pages in all.
+  **Master data**; 21 lists and 4 static pages in all.
 - **Seed**, written by hand: all 249 ISO countries, 10 organisations and 30
   persons, 45 addresses, 30 phone numbers, 6 tags, 25 employments, 4 event
   series with 8 events and 40 registrations.

@@ -13,8 +13,8 @@ covers:
     - tools/update-lock.sh
     - start-frontend.sh
 verified:
-  cyrodracs_demo: 83b4efd
-  cyrodracs_demo_frontend: 818860b
+  cyrodracs_demo: ba534ed
+  cyrodracs_demo_frontend: b985d7b
 ---
 
 # Running the demo
