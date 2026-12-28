@@ -1,11 +1,16 @@
 ---
 covers:
+  cyrodracs:
+    - framework/src/main/java/sciens/cyrodracs/appconfig/persistence/AppConfigObjectEntity.java
+    - framework/src/main/java/sciens/cyrodracs/appconfig/service/AppConfigMutationService.java
+    - framework/src/main/java/sciens/cyrodracs/appconfig/service/AppConfigTreeBuilder.java
   cyrodracs_demo:
     - db/demo-db.sh
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs_demo: ba534ed
+  cyrodracs: a0c3ecd
+  cyrodracs_demo: a8be532
 ---
 
 # The database dump
@@ -21,8 +26,9 @@ are the dump.
 - **Schema:** the ten entity tables (see {doc}`model`) with the unique
   indexes of their unique rules, the framework's tables and the
   configuration types.
-- **Configuration:** 11 forms, 22 entity providers, 7 renderers, 31
-  expressions, and the menu: a welcome page with a short tour for
+- **Configuration:** 11 forms, 22 entity providers, 7 renderers (each
+  with its template and the same text as a tree of pieces beside it, which
+  no place uses yet), 31 expressions, and the menu: a welcome page with a short tour for
   administrators, the limits page (see {doc}`limits`), the groups
   **Contacts** and **Events**, each with its filter examples, and
   **Master data**; 21 lists and 4 static pages in all.
@@ -94,14 +100,27 @@ commit `db/demo.sql`. The framework gate (`cyrodracs/tools/gate.sh`, step
 "demo dump ledger") warns when the dump's ledger lacks a `V` script the
 framework has: a note, red only with an explicit `--strict`.
 
-## Configuration rows are read in id order
+## The order of configuration rows
 
-The framework builds the configuration tree from `app_config_object` in id
-order: the elements of a form, the columns of a table and the entries of
-the menu show in the order of their ids. A new element in the middle of a
-form (such as the contact's `birthDate` after `lastName`) therefore needs
-the rows after it renumbered, not rows appended at the end. Through the
-Config editor of the app this happens by itself; for a change made outside
-the app, write the whole tree again with consecutive ids and check the
-result with `SliceConfigurationTests` (forms, providers, renderers and
-menu in their order).
+The framework builds the configuration tree from `app_config_object` and
+reads the rows below one parent in their stored order: by the column
+`position` first, rows without a position after those with one, and by id
+within each of the two. The elements of a form, the columns of a table, the
+entries of the menu and the pieces of a renderer show in that order.
+
+Only rows that are members of a list (their type is a collection, such as a
+form's elements or a renderer's search fields and pieces) carry a position:
+1, 2, 3 … per parent, one numbering over all such rows of that parent.
+Single values (a label, a binding, a template) and the root leave it empty.
+The framework's script `V0069` gave the existing rows their positions in id
+order, so the order did not change.
+
+A row added through the Config editor of the app goes to the end of its
+list: it gets the next position, and rows of that parent without a position
+get theirs first, so nothing that was shown moves. The editor cannot move a
+row yet. To put a new element in the middle of a form (such as the
+contact's `birthDate` after `lastName`), give it the position after the
+row it follows and shift the positions behind it by one; the ids need not
+change. A row a script writes without a position stays behind the
+positioned ones. Check the result with `SliceConfigurationTests` (forms,
+providers, renderers and menu in their order).
