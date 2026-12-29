@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 09145e9
+  cyrodracs_demo: c3d604a
 ---
 
 # Tests
@@ -73,7 +73,16 @@ list only shrinks. Today the list holds Range, Badge, StatusDot, Icon,
 Stretch and Spacing (the demo's lists), GridLayout and AlertTitle (the
 demo's forms), Image (a picture field), and the form kinds FormContent,
 Table, FormTitle, FormMessage and FormActions (the forms are not stored
-as trees yet). The test prints the kinds with their row counts.
+as trees yet) and ContextBinding (no source does anything with one yet).
+The test prints the kinds with their row counts.
+
+`FormsLoadAsBeforeTest` checks that the framework's generic form loader
+reads the demo's flat forms exactly as the old hand-written builder did:
+the element lists of all 18 forms (108 elements, the dump plus the
+test-only configuration) are equal field by field, node ids included,
+and no form has a flat-shape issue. It calls the new framework methods
+by name, so the release check still compiles the tests on the released
+framework.
 
 Where no form of the demo fits a test case, the test uses a form of the
 **test-only configuration** `src/test/resources/test-config.sql`:

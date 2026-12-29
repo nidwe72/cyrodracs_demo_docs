@@ -9,8 +9,8 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs: 7d31363
-  cyrodracs_demo: 09145e9
+  cyrodracs: 3c8a3c7
+  cyrodracs_demo: c3d604a
 ---
 
 # The database dump
