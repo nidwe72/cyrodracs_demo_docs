@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 370cad5
+  cyrodracs_demo: 5a99eca
 ---
 
 # Tests
@@ -87,10 +87,12 @@ database the test still compares old and new builder directly).
 `FormStatesAsBeforeTest` does the same for what a form shows: every form
 evaluated for every record of its entity, open and with all fields
 locked, against `form-states-goldens.txt`. `FormEditingInTheSlotTest`
-checks that "Add element" writes into the content slot, that a copied
-form renames its slot and that renames and deletes reach the reload
-entries of tables too. The tests call the new framework methods by name,
-so the release check still compiles them on the released framework.
+checks that an Input or Table added under a form goes into its content
+slot (created for a new form), that a copied form renames its slot and
+that renames and deletes reach the reload entries of tables too.
+`FormTreeTransportTest` compares every form's tree (`dataForms.tree`) with
+the server's element index and checks that the flat list
+`dataForms.elements` is gone.
 
 Where no form of the demo fits a test case, the test uses a form of the
 **test-only configuration** `src/test/resources/test-config.sql`:
