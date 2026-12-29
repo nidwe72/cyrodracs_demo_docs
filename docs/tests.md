@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 57223b4
+  cyrodracs_demo: 0a3be0e
 ---
 
 # Tests
@@ -126,6 +126,7 @@ forms:
 | `RendererRowsTest` | renderer pieces written as rows below `addressCaption` load in the order of their `position` among the renderer's own pieces (a row without one last) and the one without a position is the issue `MISSING_POSITION`; a form element's visibility rule that names a path is the issue `VISIBILITY_PATH_ON_FORM`; the rows are removed again (skipped on a framework release without the renderer classes) |
 | `RendererTreeEqualsTemplateTest` | every renderer with a template has a tree of pieces beside it (the dump's seven, written by the framework's script `V0071`, and the test configuration's `tLabel` and `tBareCountryCaption`, whose trees `test-config.sql` holds), and that tree, loaded as the backend loads the configuration, gives for every record of the renderer's entity type exactly the text of the template (the framework's `TreeTemplateCheck`; 9 renderers over 649 records, 0 differences); a difference is listed by renderer, record id and both texts; the records of `src/test/resources/renderer-goldens.txt` (19, a few per renderer: an address without a country and one with all values empty kept in memory, a series and an event without their references, `tLabel` with `newsletter` true, false and empty) render to the text written there, by template and by tree (the file's header says how to regenerate it); skipped on a framework release without the renderer classes |
 | `WriteByDescriptorTest` | the config editor's writes on renderer rows (rolled back): pieces fit below a renderer and an optional group but not below a form or a leaf, new pieces and copies come last in their list and a copy keeps the positions below it, rows a script wrote without a position keep their place, `false` for a rule's `negate` (its default) is stored as no row, the search fields of a renderer are replaced as a whole and in order, other lists are still refused as one value (skipped on a framework release without the renderer classes) |
+| `RendererTemplateLockTest` | a converted renderer's template is locked: through GraphQL the field `hasTree` is true for `addressCaption` (converted by `V0071`) and false for a renderer added at runtime (`rtl…`, removed afterwards); a change of `addressCaption`'s template is refused as a BAD_REQUEST with the hint "converted; edit it in the tree" on five write paths (`updateEntityRenderer`, `setAppConfigChildValues` with a new and with an empty template, `updateAppConfigNode` and `deleteAppConfigNode` of the template row) and nothing is written; the same template again still saves; the new renderer's template stays editable |
 
 The framework's Spring tests that photracs ran on the camera model moved
 to the demo in five batches (playground phases D7a–D7e), each rewritten on
