@@ -13,8 +13,8 @@ covers:
     - tools/update-lock.sh
     - start-frontend.sh
 verified:
-  cyrodracs_demo: 57223b4
-  cyrodracs_demo_frontend: 9f7aabc
+  cyrodracs_demo: 97932a4
+  cyrodracs_demo_frontend: cc356b5
 ---
 
 # Running the demo
@@ -47,6 +47,20 @@ bootstrap file, once created, decides which database the backend opens).
 
 For hot reload, `cyrodracs_demo_frontend/start-frontend.sh` opens Chrome
 and talks to the backend on 8091.
+
+The web app's `lib/main.dart` starts the framework's library with the
+demo's name, its one widget of its own (status dots say "active" or
+"inactive") and its one screen of its own: the menu entry
+**Renderer playground** below the configured views
+(`lib/renderer_playground.dart`). It draws a stored renderer tree for a
+record: pick the renderer (those stored as trees, `contactCard` first), a
+record of its entity type (the first 100, each shown with its id and the
+renderer's plain text) and the context (**page**, **cell** or
+**plain**); the backend's render query draws it, and below the drawn
+result stands its plain text. It is the first place that shows the
+renderer pieces of the dump's playground renderers `contactCard`,
+`contactTagChip` and `eventWithOrganiserGroup` (cards, alerts, chips,
+icons, label columns).
 
 ## Framework version and the private switches
 
