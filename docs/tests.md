@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: cf6ebb6
+  cyrodracs_demo: ab995b1
 ---
 
 # Tests
@@ -180,7 +180,7 @@ photracs (framework docs, Developer Guide, "Testing").
 | `VisibilityEvaluationEndToEndTest` | `employmentForm.workplace` is hidden without an employer and shows with the employer's addresses as options once one is chosen |
 | `YearPickerTypeTest` | `addressForm.from` is a `YEAR_PICKER` (read, sent over GraphQL), has no range of its own (only `addressFromYearValid` speaks) and saves a whole number |
 | `EnumOptionsTest` | the SELECT `addressForm.type` and the RADIO_GROUP `phoneNumberForm.type` get their enum's constants, other elements none, also over GraphQL |
-| `FormTreeTransportTest` | every form's `dataForms.tree` (version 1, the content slot with its fields) matches its flat `elements`: order, ids, type and binding, flags, row form, columns, the enum options of `phoneNumberForm.type`; the forms query of the released test kit 0.7.0 still runs, a table comes out with the type `GRID` (`contactForm.addresses`) |
+| `FormTreeTransportTest` | every form's `dataForms.tree` (version 1, the content slot with its fields) matches its flat `elements`: order, ids, type and binding, flags, row form, columns, the enum options of `phoneNumberForm.type`; the forms query of the released test kit 0.7.0 still runs, a table comes out with the type `GRID` (`contactForm.addresses`); with `-Dform.tree.fixture=<file>` it writes the forms as the library's configuration fragment asks for them, the fixture `test/fixtures/demo_forms.json` of the library |
 | `GridSurfaceResolverTest` | `contactForm.addresses` resolves to `Address` through its provider `allAddresses`, the provider-less `contactForm.phones` to its row form's `PhoneNumber`; wrong form or element codes are refused with their name; the config check variant gives null instead of failing |
 | `GridDataEndToEndTest` | `contactForm.staff` of 9 Donau Software shows its five employments in the provider's order (`fromMonth` descending) with the dotted column `employee.nationality`; an unsaved organisation has no rows |
 | `GridRowFormTest` | `contactForm.members` names `contactForm` with `GridAllowAdd` false, `staff` names `employmentForm`; the provider-less `phones` and `eventSeriesForm.events` show their rows sorted by id; a provider of another type than the row form and a table with neither give their warnings (on `phones`) |
