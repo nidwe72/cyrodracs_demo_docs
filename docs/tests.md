@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: c3d604a
+  cyrodracs_demo: b9507f0
 ---
 
 # Tests
@@ -71,18 +71,27 @@ must be on the test's list `NOT_USED_YET` with the step that gives it its
 first real place; an entry whose kind has rows by now fails too, so the
 list only shrinks. Today the list holds Range, Badge, StatusDot, Icon,
 Stretch and Spacing (the demo's lists), GridLayout and AlertTitle (the
-demo's forms), Image (a picture field), and the form kinds FormContent,
-Table, FormTitle, FormMessage and FormActions (the forms are not stored
-as trees yet) and ContextBinding (no source does anything with one yet).
-The test prints the kinds with their row counts.
+demo's forms), Image (a picture field), FormTitle (a form title of display
+pieces) and ContextBinding (no source does anything with one yet). The
+slots the framework fills, FormMessage and FormActions, never have a row
+and are left out, with the reason in the test. The test prints the kinds
+with their row counts.
 
-`FormsLoadAsBeforeTest` checks that the framework's generic form loader
-reads the demo's flat forms exactly as the old hand-written builder did:
-the element lists of all 18 forms (108 elements, the dump plus the
-test-only configuration) are equal field by field, node ids included,
-and no form has a flat-shape issue. It calls the new framework methods
-by name, so the release check still compiles the tests on the released
-framework.
+Since the framework's script `V0073` the demo's forms are stored as
+trees (each with a content slot that holds its fields and tables).
+`FormsLoadAsBeforeTest` checks that they load as the flat forms did
+before: the element lists of all 18 forms (108 elements, the dump plus
+the test-only configuration) are compared field by field, node ids
+included, with the file `src/test/resources/form-structure-goldens.txt`,
+taken by the old hand-written builder on the flat database (on a flat
+database the test still compares old and new builder directly).
+`FormStatesAsBeforeTest` does the same for what a form shows: every form
+evaluated for every record of its entity, open and with all fields
+locked, against `form-states-goldens.txt`. `FormEditingInTheSlotTest`
+checks that "Add element" writes into the content slot, that a copied
+form renames its slot and that renames and deletes reach the reload
+entries of tables too. The tests call the new framework methods by name,
+so the release check still compiles them on the released framework.
 
 Where no form of the demo fits a test case, the test uses a form of the
 **test-only configuration** `src/test/resources/test-config.sql`:

@@ -9,8 +9,8 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs: 3c8a3c7
-  cyrodracs_demo: c3d604a
+  cyrodracs: c1af862
+  cyrodracs_demo: b9507f0
 ---
 
 # The database dump
@@ -113,8 +113,9 @@ framework has: a note, red only with an explicit `--strict`.
 The framework builds the configuration tree from `app_config_object` and
 reads the rows below one parent in their stored order: by the column
 `position` first, rows without a position after those with one, and by id
-within each of the two. The elements of a form, the columns of a table, the
-entries of the menu and the pieces of a renderer show in that order.
+within each of the two. The elements of a form (in its content slot
+`<form>_content`, since the framework's script `V0073`), the columns of a
+table, the entries of the menu and the pieces of a renderer show in that order.
 
 Only rows that are members of a list (their type is a collection, such as a
 form's elements or a renderer's search fields and pieces) carry a position:
