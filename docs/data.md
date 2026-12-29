@@ -9,8 +9,8 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs: c1af862
-  cyrodracs_demo: b9507f0
+  cyrodracs: 7335f28
+  cyrodracs_demo: 9a1ac16
 ---
 
 # The database dump
@@ -63,7 +63,9 @@ cyrodracs_demo/db/demo-db.sh add-column     # new entities or attributes into th
   temporary folder). The dev database:
   `db/demo-db.sh build ../cyrodracs_db/demo.db`, or `dev-app.sh reset`.
 - `dump <db>` writes the dump back after a change made through the app and
-  keeps its header. It refuses test rows (ids from 100000) and a `sqlite3`
+  keeps its header. It leaves out the rows of the configuration editor's
+  sessions (its session copies and undo logs, framework script `V0074`;
+  their tables stay, `SessionDataNotDumpedTest` checks it). It refuses test rows (ids from 100000) and a `sqlite3`
   version other than the pinned one, because the dump format changes
   between versions. Commit `db/demo.sql` afterwards; `dev-app.sh dump` does
   the same for the dev database.
