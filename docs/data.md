@@ -10,7 +10,7 @@ covers:
     - dev-app.sh
 verified:
   cyrodracs: 7d31363
-  cyrodracs_demo: b646995
+  cyrodracs_demo: 09145e9
 ---
 
 # The database dump
@@ -26,12 +26,20 @@ are the dump.
 - **Schema:** the ten entity tables (see {doc}`model`) with the unique
   indexes of their unique rules, the framework's tables and the
   configuration types.
-- **Configuration:** 11 forms, 22 entity providers, 7 renderers (each
-  with its template and the same text as a tree of pieces beside it, which
-  no place uses yet), 31 expressions, and the menu: a welcome page with a short tour for
+- **Configuration:** 11 forms, 22 entity providers, 10 renderers, 32
+  expressions, and the menu: a welcome page with a short tour for
   administrators, the limits page (see {doc}`limits`), the groups
   **Contacts** and **Events**, each with its filter examples, and
-  **Master data**; 21 lists and 4 static pages in all.
+  **Master data**; 21 lists and 4 static pages in all. Seven renderers
+  have a template and the same text as a tree of pieces beside it, which
+  no place uses yet. Three are trees only, without a template, for the
+  renderer playground: `contactCard` (a contact card with an icon chosen
+  by Java code, the expression `contactKindIcon`, a titled card
+  "Organisation" with label–value rows, the tags as chips and a warning
+  "No address yet"), its item renderer `contactTagChip` (a tag as a chip)
+  and `eventWithOrganiserGroup` (an event with an open card "Organiser" and
+  a warning "No date yet"). No place draws them yet, so the integrity
+  check warns `NOT_DRAWN_YET` on their newer pieces.
 - **Seed**, written by hand: all 249 ISO countries, 10 organisations and 30
   persons, 45 addresses, 30 phone numbers, 6 tags, 25 employments, 4 event
   series with 8 events and 40 registrations.

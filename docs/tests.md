@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 0a3be0e
+  cyrodracs_demo: 09145e9
 ---
 
 # Tests
@@ -42,7 +42,8 @@ gives it in the surefire setting `test.db.build`
 The demo's own tests in the package `demo` start `demo.DemoApplication`:
 `DemoApplicationTests` (the framework switched on, the unique indexes,
 dates stored as ISO text), `SliceConfigurationTests` (no configuration
-issues, every expression compiles, every list, form and table opens (a
+issues apart from the `NOT_DRAWN_YET` warnings of the three playground
+renderers, every expression compiles, every list, form and table opens (a
 new record of every form loads its defaults first), the
 validity rules give their messages, a new record of every form saves),
 `SeedTests` (the seed's rows per list, the delete guard on Austria, the
@@ -53,13 +54,26 @@ form `contactOverviewForm` of the list **Contact overview**: `note` as
 ALERT WARNING, `kind` as BADGE PRIMARY, `active` as STATUS_DOT SUCCESS,
 `nationality.name` as CHIP, `name` as CARD and the editable `website`;
 the tones load, no issue, a save writes only `website`, the dotted chip
-gets its value). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
+gets its value) and `DemoUsesEveryWidgetTest` (below). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
 and over three steps, in the check and in the save), and `SeedTests`
 reads every converted date column of the built database (found through
 the entities' `@Convert`) and requires the converter's ISO text, a
 date-time always with `T`. A test that pins a known bug says so in its
 name or comment ("pins gap N"), so it explains itself when
 the bug is fixed.
+
+`DemoUsesEveryWidgetTest` keeps the demo using every widget: every kind
+of the framework's configuration model (the renderer pieces, layouts and
+slots, and the form kinds) has at least one row in the test database (a
+fresh build of the dump plus the test-only configuration). A layout that
+is only a default has no row and does not count. A kind without a row
+must be on the test's list `NOT_USED_YET` with the step that gives it its
+first real place; an entry whose kind has rows by now fails too, so the
+list only shrinks. Today the list holds Range, Badge, StatusDot, Icon,
+Stretch and Spacing (the demo's lists), GridLayout and AlertTitle (the
+demo's forms), Image (a picture field), and the form kinds FormContent,
+Table, FormTitle, FormMessage and FormActions (the forms are not stored
+as trees yet). The test prints the kinds with their row counts.
 
 Where no form of the demo fits a test case, the test uses a form of the
 **test-only configuration** `src/test/resources/test-config.sql`:
@@ -103,7 +117,7 @@ keeps an app-side guard of (in `photracs.guards`):
 | `MigrationsAppliedTest` | the ledger of the database built from the dump matches the `V` scripts; the `V` folder rules; the runner without an app folder agrees and refuses a ledger row without a file; the runner applies `V0067` without photracs' script 0066, on old and on new type rows, with the file's sha256 in the ledger |
 | `SchemaDriftTest` | every mapped table and column, index and unique constraint is in the dump |
 | `SeederTypesMatchSnapshotTest` | the type seeder adds no type to a fresh build of the dump; the type rows the framework's annotated classes describe (metamodel) are in the dump exactly (skipped on a framework release without the metamodel) |
-| `StoredExpressionsCompileTest` | every expression of the demo and the test-only configuration compiles; an unknown getter does not; only the two intended config issues |
+| `StoredExpressionsCompileTest` | every expression of the demo and the test-only configuration compiles (the demo's 24 snippets and 7 classes, the test configuration's 5 and 2); an unknown getter does not; only the two intended config issues and the 27 `NOT_DRAWN_YET` warnings of the playground renderers `contactTagChip`, `contactCard` and `eventWithOrganiserGroup` (`demo.PlaygroundRenderers`) |
 | `TestDatabaseSessionTest` | the run works on a fresh build of the dump with the test-only configuration; the dump holds no test rows |
 
 Tests written for the demo (no photracs counterpart), on its model and
@@ -120,8 +134,8 @@ forms:
 | `TypeRowMismatchTest` | a type row of an annotated class (`EntityRendererTemplate`) that differs from its annotations is the issue `TYPE_ROW_MISMATCH` and the configuration still loads; the row is put back (skipped on a framework release without the metamodel) |
 | `RendererGoldenTextTest` | the demo's renderers `addressCaption` and `eventCaption`, built by hand as renderer trees (`Field`, `Literal`, `Text`, `OptionalGroup`, a path visibility rule), give for all 45 addresses (and one without a country, kept in memory, for the inverted section) and all 8 events exactly the text of their templates, in the render contexts cell and plain; the framework's renderer classes are called by name, so the test skips itself on a framework release without them |
 | `RendererRefTest` | renderer trees built by hand reuse the dump's renderer `contactName` through a `Ref` (a piece that draws a related record with another renderer): `name (Ref organiser)` on series and `series.name · year (Ref series.organiser)` on events give for all 4 series and all 8 events exactly the text of the templates of `seriesCaption` and `eventWithOrganiser`; a chain of two Refs reads "Summer party (Berger & Söhne) · 2025"; `contactWithParent`, which refers to itself through `partOf`, gives "Chess Club Graz (Austrian Chess Federation)" and is the only `REF_CYCLE` the checker reports; every renderer over all its records, and the events again as unloaded references, run no SQL statement while the trees are filled after the collect phase (Hibernate's statistics; the counts and times are printed); the framework's renderer classes are called by name, so the test skips itself on a framework release without them |
-| `RendererEachTest` | renderer trees built by hand list a contact's related records with an `Each` (a piece that draws every record of a list with another renderer): the tags of each contact through the reverse path `Contact2Tag.contact` as chips (`contactTagChip`, a chip with `tag.name`), with "no tags" when there are none, and the addresses through `Address.contact` as lines one below the other; for all 40 contacts the chips equal the contact's tags in the database, "Leitner, Lukas" reads "no tags", and a text with the rule "has no address" (the path `Address.contact`, negated) shows for that contact only; the checker finds nothing in these trees; the children of each reverse path are loaded in one SQL statement for all 40 contacts before filling, and filling runs none (Hibernate's statistics; the counts and times are printed); the framework's renderer classes are called by name, so the test skips itself on a framework release without them |
-| `RendererGroupsTest` | renderer trees built by hand with titled groups, alerts, separators, icons, text roles and a label–value layout: a contact card (an icon chosen by Java code, a building for an organisation and a person otherwise; the name as a title and "(since …)" as a small caption on one line; a line; a card titled "Organisation" for organisations only, by the dump's rule `isOrganisation`, whose rows Founded, Website, Email and Part of stand in a label column, "–" for a value the contact does not have; a line; the tags or "no tags"; a warning "No address yet" for a contact without an address) for Austrian Chess Federation, Chess Club Graz and Leitner, Lukas, and an event with an open card "Organiser" below its name and a warning "No date yet" for events 2 and 7; each in the render contexts page, cell and plain, compared with the Filled JSON and plain strings in `src/test/resources/renderer/r2a-goldens.json` (rewritten with `-Dgoldens.update=true`); the plain strings are the same in all three contexts and leave out empty rows, a line next to a hidden group disappears, the card is melted into one line in a cell, where empty rows are dropped; the checker finds nothing in these trees; the framework's classes are called by name, so the test skips itself on a framework release without them |
+| `RendererEachTest` | renderer trees built by hand list a contact's related records with an `Each` (a piece that draws every record of a list with another renderer): the tags of each contact through the reverse path `Contact2Tag.contact` as chips (the dump's `contactTagChip`, a chip with `tag.name`), with "no tags" when there are none, and the addresses through `Address.contact` as lines one below the other; for all 40 contacts the chips equal the contact's tags in the database, "Leitner, Lukas" reads "no tags", and a text with the rule "has no address" (the path `Address.contact`, negated) shows for that contact only; the checker finds nothing in these trees; the children of each reverse path are loaded in one SQL statement for all 40 contacts before filling, and filling runs none (Hibernate's statistics; the counts and times are printed); the framework's renderer classes are called by name, so the test skips itself on a framework release without them |
+| `RendererGroupsTest` | the dump's playground renderers `contactCard` and `eventWithOrganiserGroup` (trees without a template, with titled groups, alerts, separators, icons, text roles and a label–value layout; the Java code of the icon is the dump's expression `contactKindIcon`): a contact card (an icon chosen by Java code, a building for an organisation and a person otherwise; the name as a title and "(since …)" as a small caption on one line; a line; a card titled "Organisation" for organisations only, by the dump's rule `isOrganisation`, whose rows Founded, Website, Email and Part of stand in a label column, "–" for a value the contact does not have; a line; the tags or "no tags"; a warning "No address yet" for a contact without an address) for Austrian Chess Federation, Chess Club Graz and Leitner, Lukas, and an event with an open card "Organiser" below its name and a warning "No date yet" for events 2 and 7; each in the render contexts page, cell and plain, compared with the Filled JSON and plain strings in `src/test/resources/renderer/r2a-goldens.json` (rewritten with `-Dgoldens.update=true`); the plain strings are the same in all three contexts and leave out empty rows, a line next to a hidden group disappears, the card is melted into one line in a cell, where empty rows are dropped; the checker finds nothing in these trees; the framework's classes are called by name, so the test skips itself on a framework release without them |
 | `RendererInjectableTest` | a renderer tree built by hand on contacts holds a Java piece (`Injectable`: Java code of a new kind of expression, compiled like every expression, that returns pieces; here a badge "organisation" or "person" by the contact's kind and a status dot "inactive" for an inactive contact) and a text whose visibility rule is the dump's form rule `isOrganisation`; for all 40 contacts the text reads as the database says; the Java code also renames its record, which changes only its private copy: no contact's name changes and the session stays clean; the checker finds nothing in the tree; a small load test renders the 40 contacts 25 times and prints the time; the framework's classes are called by name, so the test skips itself on a framework release without them |
 | `RendererRowsTest` | renderer pieces written as rows below `addressCaption` load in the order of their `position` among the renderer's own pieces (a row without one last) and the one without a position is the issue `MISSING_POSITION`; a form element's visibility rule that names a path is the issue `VISIBILITY_PATH_ON_FORM`; the rows are removed again (skipped on a framework release without the renderer classes) |
 | `RendererTreeEqualsTemplateTest` | every renderer with a template has a tree of pieces beside it (the dump's seven, written by the framework's script `V0071`, and the test configuration's `tLabel` and `tBareCountryCaption`, whose trees `test-config.sql` holds), and that tree, loaded as the backend loads the configuration, gives for every record of the renderer's entity type exactly the text of the template (the framework's `TreeTemplateCheck`; 9 renderers over 649 records, 0 differences); a difference is listed by renderer, record id and both texts; the records of `src/test/resources/renderer-goldens.txt` (19, a few per renderer: an address without a country and one with all values empty kept in memory, a series and an event without their references, `tLabel` with `newsletter` true, false and empty) render to the text written there, by template and by tree (the file's header says how to regenerate it); skipped on a framework release without the renderer classes |
