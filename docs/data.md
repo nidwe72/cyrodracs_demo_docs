@@ -9,8 +9,8 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs: de46cd0
-  cyrodracs_demo: d68cf60
+  cyrodracs: ae4c7a0
+  cyrodracs_demo: 6857fb2
 ---
 
 # The database dump
@@ -46,7 +46,11 @@ are the dump.
   "No address yet"), its item renderer `contactTagChip` (a tag as a chip)
   and `eventWithOrganiserGroup` (an event with an open card "Organiser" and
   a warning "No date yet"). A list or a select draws them like any
-  renderer; a form does not yet.
+  renderer. The form `contactOverviewForm` (list **Contact overview**)
+  holds renderer pieces itself: an Alert on `note`, a Badge on `kind`, a
+  StatusDot on `active` ("active" / "inactive"), a Chip on
+  `nationality.name`, a Group card with the name, and one input field,
+  `website`.
 - **Seed**, written by hand: all 249 ISO countries, 10 organisations and 30
   persons, 45 addresses, 30 phone numbers, 6 tags, 25 employments, 4 event
   series with 8 events and 40 registrations.

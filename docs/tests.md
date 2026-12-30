@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: d68cf60
+  cyrodracs_demo: 5b58e4a
 ---
 
 # Tests
@@ -50,11 +50,13 @@ validity rules give their messages, a new record of every form saves),
 seed read through the entities (event 2's price is 12.50 with its
 scale: gap 7, closed in BF5), the welcome and limits texts) and
 `TestConfigurationTests` (below) and `DisplayElementsConfigTest` (the
-form `contactOverviewForm` of the list **Contact overview**: `note` as
-ALERT WARNING, `kind` as BADGE PRIMARY, `active` as STATUS_DOT SUCCESS,
-`nationality.name` as CHIP, `name` as CARD and the editable `website`;
-the tones load, no issue, a save writes only `website`, the dotted chip
-gets its value) and `DemoUsesEveryWidgetTest` (below). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
+form `contactOverviewForm` of the list **Contact overview**: `note` as an
+Alert WARNING, `kind` as a Badge PRIMARY, `active` as a StatusDot SUCCESS
+("active" / "inactive"), a Chip on `nationality.name`, `name` as a Group
+card, and the editable input field `website`; no issue, a save writes
+only `website`, the evaluation fills every piece, and with unsaved form
+values the pieces still show the stored record for what the form does not
+edit) and `DemoUsesEveryWidgetTest` (below). `SliceConfigurationTests` also has `partOfNoCycle` refuse a circle (A → B → A
 and over three steps, in the check and in the save), and `SeedTests`
 reads every converted date column of the built database (found through
 the entities' `@Convert`) and requires the converter's ISO text, a
@@ -69,9 +71,9 @@ fresh build of the dump plus the test-only configuration). A layout that
 is only a default has no row and does not count. A kind without a row
 must be on the test's list `NOT_USED_YET` with the step that gives it its
 first real place; an entry whose kind has rows by now fails too, so the
-list only shrinks. Today the list holds GridLayout and AlertTitle (the
-demo's forms), Image (a picture field), FormTitle (a form title of display
-pieces) and ContextBinding (no source does anything with one yet). The
+list only shrinks. Today the list holds GridLayout (a demo form with
+columns), Image (a picture field), FormTitle (a form title of display
+pieces; no demo form has one) and ContextBinding (no source does anything with one yet). The
 slots the framework fills, FormMessage and FormActions, never have a row
 and are left out, with the reason in the test. The test prints the kinds
 with their row counts.
@@ -79,14 +81,25 @@ with their row counts.
 Since the framework's script `V0073` the demo's forms are stored as
 trees (each with a content slot that holds its fields and tables).
 `FormsLoadAsBeforeTest` checks that they load as the flat forms did
-before: the element lists of all 18 forms (108 elements, the dump plus
-the test-only configuration) are compared field by field, node ids
+before: the element lists of all 18 forms (103 elements, the dump plus
+the test-only configuration; the five display elements of
+`contactOverviewForm` are renderer pieces since the framework's script
+`V0076`) are compared field by field, node ids
 included, with the file `src/test/resources/form-structure-goldens.txt`,
 taken by the old hand-written builder on the flat database (on a flat
 database the test still compares old and new builder directly).
 `FormStatesAsBeforeTest` does the same for what a form shows: every form
 evaluated for every record of its entity, open and with all fields
-locked, against `form-states-goldens.txt`. `FormEditingInTheSlotTest`
+locked, against `form-states-goldens.txt` (the states of the input fields
+and tables; the pieces' answers are left out there).
+`DisplayPiecesAsBeforeTest` checks the pieces of `contactOverviewForm`:
+what each shows for every contact (label, text, tone, whether anything is
+drawn), read from the evaluation's filled trees, equals what the old
+display elements showed, against `display-pieces-goldens.txt`.
+`FormContainersTest` wraps `website` in a Group with a path rule (rows
+removed afterwards): the Group holds the field, the evaluation answers
+its visibility by its code and again on a change of a field in its
+reload entries, and a hidden Group saves the field empty. `FormEditingInTheSlotTest`
 checks that an Input or Table added under a form goes into its content
 slot (created for a new form), that a copied form renames its slot and
 that renames and deletes reach the reload entries of tables too.
@@ -158,7 +171,7 @@ forms:
 | `RenderQueryTest` | the render query over GraphQL (`render`, `renderList`), as the web app's renderer playground asks it: `render` gives for `contactCard` (contacts 1, 3, 20) and `eventWithOrganiserGroup` (events 2, 7) in page, cell and plain exactly the goldens of `RendererGroupsTest` (so the backend's render service, with the live configuration and the Java code of the icon, draws the stored trees as the test's own does); with `trace` every part of the tree names the pieces that gave it (the header, the name and the caption pieces of "(since 1898)", the icon named by the Java piece, the row "Part of" by `partOf`, an empty row by its piece) and the plain string stays the same; `renderList` pages the records of a renderer's entity type by id (the tag chips of `contactTagChip`: the tag names of CONTACT_2_TAG, which no provider lists), by default 20 in context plain; an unknown renderer is refused (`BAD_REQUEST`), an unknown record id gives `null` |
 | `ListCellsDrawTreesTest` | the places draw the renderer trees (phase 1b-8), over GraphQL as the web app asks: a list row keeps the plain text under its column key and sends the tree of a cell that is more than text under `@filled` (the contact list's kind as the Badge of `contactKindBadge`, active as the StatusDot of `contactActiveDot`, both drawing the row itself), a text-only cell (`countryCaption`) and a text-only list (`organisations`) send none; a column drawing the row itself sorts by its raw value; the registrations list's event begins with an Icon and ends with the price kind's Badge; `employmentPeriod` reads "2019-09–today" for an open end and "2018-10–2021-06" |
 | `RendererInjectableTest` | a renderer tree built by hand on contacts holds a Java piece (`Injectable`: Java code of a new kind of expression, compiled like every expression, that returns pieces; here a badge "organisation" or "person" by the contact's kind and a status dot "inactive" for an inactive contact) and a text whose visibility rule is the dump's form rule `isOrganisation`; for all 40 contacts the text reads as the database says; the Java code also renames its record, which changes only its private copy: no contact's name changes and the session stays clean; the checker finds nothing in the tree; a small load test renders the 40 contacts 25 times and prints the time; the framework's classes are called by name, so the test skips itself on a framework release without them |
-| `RendererRowsTest` | renderer pieces written as rows below `addressCaption` load in the order of their `position` among the renderer's own pieces (a row without one last) and the one without a position is the issue `MISSING_POSITION`; a form element's visibility rule that names a path is the issue `VISIBILITY_PATH_ON_FORM`; the rows are removed again (skipped on a framework release without the renderer classes) |
+| `RendererRowsTest` | renderer pieces written as rows below `addressCaption` load in the order of their `position` among the renderer's own pieces (a row without one last) and the one without a position is the issue `MISSING_POSITION`; a form element's visibility rule that names a path is taken (no issue), one whose path the form's entity does not have is `VISIBILITY_PATH_UNKNOWN`; the rows are removed again (skipped on a framework release without the renderer classes) |
 | `RendererTreeEqualsTemplateTest` | every renderer with a template has a tree of pieces beside it (the dump's six that still have one, written by the framework's script `V0071`, and the test configuration's `tLabel` and `tBareCountryCaption`, whose trees `test-config.sql` holds), and that tree, loaded as the backend loads the configuration, gives for every record of the renderer's entity type exactly the text of the template (the framework's `TreeTemplateCheck`; 8 renderers over 641 records, 0 differences); a difference is listed by renderer, record id and both texts; every such tree sorts by the paths of its template (the shown-text sort, phase 1b-8); the records of `src/test/resources/renderer-goldens.txt` (25, a few per renderer: an address without a country and one with all values empty kept in memory, a series and an event without their references, `tLabel` with `newsletter` true, false and empty, the list widgets) render to the text written there, by template and by tree, and by the tree only for a renderer without a template (`eventWithOrganiser`, `contactKindBadge`, `contactActiveDot`, `employmentPeriod`; the file's header says how to regenerate it); skipped on a framework release without the renderer classes |
 | `WriteByDescriptorTest` | the config editor's writes on renderer rows of the playground renderer `contactTagChip` (rolled back): pieces fit below a renderer and an optional group but not below a form or a leaf, new pieces come last in their list, a copy comes right after the original with new codes for the pieces inside and keeps the positions below it, rows a script wrote without a position keep their place, `false` for a rule's `negate` (its default) is stored as no row, the search fields of a renderer are replaced as a whole and in order, other lists are still refused as one value (skipped on a framework release without the renderer classes) |
 | `TreeEditorServerTest` | the tree editor's server side over GraphQL (phase 1b-6), each test in its own editor session restored afterwards: `entityRenderers.tree`; `insertConfigNode` at a position and into an empty slot; `moveConfigNode` renumbers the siblings, goes into a Group's content slot and out of a slot; an Input moves inside `addressForm`'s content slot but not out of it; a new Input starts editable; the structure rules refuse and write nothing; the first tree step of a converted renderer (an insert into `addressCaption`, a rename in its tree) deletes its template in the same change and undo brings it back, and a renderer with a tree keeps its entity type; rename and copy carry the derived codes; a step on an older version is refused; undo, redo, "changed since" and restore; the end of a session drops its undo log |
@@ -186,7 +199,7 @@ photracs (framework docs, Developer Guide, "Testing").
 | `VisibilityEvaluationEndToEndTest` | `employmentForm.workplace` is hidden without an employer and shows with the employer's addresses as options once one is chosen |
 | `YearPickerTypeTest` | `addressForm.from` is a `YEAR_PICKER` (read, sent over GraphQL), has no range of its own (only `addressFromYearValid` speaks) and saves a whole number |
 | `EnumOptionsTest` | the SELECT `addressForm.type` and the RADIO_GROUP `phoneNumberForm.type` get their enum's constants, other elements none, also over GraphQL |
-| `FormTreeTransportTest` | every form's `dataForms.tree` (version 1, the content slot with its fields) matches its flat `elements`: order, ids, type and binding, flags, row form, columns, the enum options of `phoneNumberForm.type`; the forms query of the released test kit 0.7.0 still runs, a table comes out with the type `GRID` (`contactForm.addresses`); with `-Dform.tree.fixture=<file>` it writes the forms as the library's configuration fragment asks for them, the fixture `test/fixtures/demo_forms.json` of the library |
+| `FormTreeTransportTest` | every form's `dataForms.tree` (version 1, the content slot with its fields) matches its flat `elements`: order, ids, type and binding, flags, row form, columns, the enum options of `phoneNumberForm.type`; the forms query of the released test kit 0.7.0 still runs, a table comes out with the type `GRID` (`contactForm.addresses`); with `-Dform.tree.fixture=<file>` it writes the forms as the library's configuration fragment asks for them, the fixture `test/fixtures/demo_forms.json` of the library, and with `-Dform.evaluation.fixture=<file>` the evaluation answers of `contactOverviewForm` for the contacts 3 and 11 with their filled pieces, the library's `test/fixtures/demo_overview_evaluation.json` |
 | `GridSurfaceResolverTest` | `contactForm.addresses` resolves to `Address` through its provider `allAddresses`, the provider-less `contactForm.phones` to its row form's `PhoneNumber`; wrong form or element codes are refused with their name; the config check variant gives null instead of failing |
 | `GridDataEndToEndTest` | `contactForm.staff` of 9 Donau Software shows its five employments in the provider's order (`fromMonth` descending) with the dotted column `employee.nationality`; an unsaved organisation has no rows |
 | `GridRowFormTest` | `contactForm.members` names `contactForm` with `GridAllowAdd` false, `staff` names `employmentForm`; the provider-less `phones` and `eventSeriesForm.events` show their rows sorted by id; a provider of another type than the row form and a table with neither give their warnings (on `phones`) |
@@ -292,4 +305,5 @@ list's sort field, drawn from the library's coded form
 from a completion, the direction from `cy:enumValues:SortDirection`),
 saves once the form's checking marker says the checks are done, and
 sets the value back. The walk-through also opens the list
-**Contact overview**, whose form shows the five display elements.
+**Contact overview**, whose form shows five display pieces and one
+input field.

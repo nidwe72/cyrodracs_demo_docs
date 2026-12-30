@@ -6,7 +6,7 @@ covers:
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
     - src/test/java/sciens/cyrodracs/appconfig/LabelRenderingTest.java
 verified:
-  cyrodracs_demo: cf9b04e
+  cyrodracs_demo: 6857fb2
 ---
 
 # Known limits
