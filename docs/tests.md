@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 11b5310
+  cyrodracs_demo: 3319110
 ---
 
 # Tests
@@ -84,14 +84,17 @@ trees (each with a content slot that holds its fields and tables).
 before: the element lists of all 18 forms the goldens know (103
 elements, the dump plus the test-only configuration; the five display
 elements of `contactOverviewForm` are renderer pieces since the
-framework's script `V0076`; the later test form `tActions` is left out)
+framework's script `V0076`; the later test forms `tActions` and
+`tTableSlots` are left out, and so are the table flags `allowEdit` and
+`allowDelete` that came after the goldens)
 are compared field by field, node ids included, with the file `src/test/resources/form-structure-goldens.txt`,
 taken by the old hand-written builder on the flat database (on a flat
 database the test still compares old and new builder directly).
 `FormStatesAsBeforeTest` does the same for what a form shows: every form
 evaluated for every record of its entity, open and with all fields
 locked, against `form-states-goldens.txt` (the states of the input fields
-and tables; the pieces' answers are left out there).
+and tables; the pieces' answers are left out there, and so are the test
+forms written after the goldens).
 `DisplayPiecesAsBeforeTest` checks the pieces of `contactOverviewForm`:
 what each shows for every contact (label, text, tone, whether anything is
 drawn), read from the evaluation's filled trees, equals what the old
@@ -116,10 +119,11 @@ deletes that range first and checks its row count at the end), its codes
 start with `t` and a capital letter (`tFields`, `tSearch`, `tValidity`,
 …), and its lists sit under the menu group **Framework tests**, last in
 the menu. Every expression body is one line, because the listener splits
-the script at lines ending in `;`. Its two renderers carry their trees
+the script at lines ending in `;`. Its two renderers with a template carry their trees
 of pieces too (the rows the script `V0071` writes for them, with a
 `position` each, because the dump is converted before the file is
-applied). `TestConfigurationTests` checks the
+applied); a third, `tAddressTable`, is a tree only (a contact's addresses
+as an Each shown as a table). `TestConfigurationTests` checks the
 rows: present, every expression compiles, every form and list opens, and
 only the two config issues they are meant to raise.
 
@@ -175,7 +179,8 @@ forms:
 | `RendererTreeEqualsTemplateTest` | every renderer with a template has a tree of pieces beside it (the dump's six that still have one, written by the framework's script `V0071`, and the test configuration's `tLabel` and `tBareCountryCaption`, whose trees `test-config.sql` holds), and that tree, loaded as the backend loads the configuration, gives for every record of the renderer's entity type exactly the text of the template (the framework's `TreeTemplateCheck`; 8 renderers over 641 records, 0 differences); a difference is listed by renderer, record id and both texts; every such tree sorts by the paths of its template (the shown-text sort, phase 1b-8); the records of `src/test/resources/renderer-goldens.txt` (25, a few per renderer: an address without a country and one with all values empty kept in memory, a series and an event without their references, `tLabel` with `newsletter` true, false and empty, the list widgets) render to the text written there, by template and by tree, and by the tree only for a renderer without a template (`eventWithOrganiser`, `contactKindBadge`, `contactActiveDot`, `employmentPeriod`; the file's header says how to regenerate it); skipped on a framework release without the renderer classes |
 | `WriteByDescriptorTest` | the config editor's writes on renderer rows of the playground renderer `contactTagChip` (rolled back): pieces fit below a renderer and an optional group but not below a form or a leaf, new pieces come last in their list, a copy comes right after the original with new codes for the pieces inside and keeps the positions below it, rows a script wrote without a position keep their place, `false` for a rule's `negate` (its default) is stored as no row, the search fields of a renderer are replaced as a whole and in order, other lists are still refused as one value (skipped on a framework release without the renderer classes) |
 | `FormActionsTest` | a form's buttons from its flags (phase 3-7): every demo form's tree carries the actions slot with only its Save; the test form `tActions` (Delete on) has Save and Delete, in that order, and its stored Action (in a Box, which the form view draws itself) travels with type, label and style; the flags written with `setAppConfigChildValues` as the editor's form panel does (Save off leaves no action); the checker finds nothing in the test form |
-| `TreeEditorServerTest` | the tree editor's server side over GraphQL (phase 1b-6), each test in its own editor session restored afterwards: an insert with the kind's required values passes (a Text, a Field, an Icon, an Action) and one without them is refused, an Action in a renderer is refused (phase 3-7); `entityRenderers.tree`; `insertConfigNode` at a position and into an empty slot; `moveConfigNode` renumbers the siblings, goes into a Group's content slot and out of a slot; an Input moves inside `addressForm`'s content slot but not out of it; a new Input starts editable; the structure rules refuse and write nothing; the first tree step of a converted renderer (an insert into `addressCaption`, a rename in its tree) deletes its template in the same change and undo brings it back, and a renderer with a tree keeps its entity type; rename and copy carry the derived codes; a step on an older version is refused; undo, redo, "changed since" and restore; the end of a session drops its undo log |
+| `TableSlotsTest` | a table's slots and an Each shown as a table (phase 3-8): the tree of every table carries its actions slots from its flags (`contactForm`'s `addresses`: Add; Edit and Delete; `members` without Add; the read-only `registrations` empty), the test form `tTableSlots` adds its stored extra Add and "Open" after the framework's (its Delete is off); the evaluation answers its title, empty and footer slots; a delete of its rows is refused; the render query draws the test renderer `tAddressTable` as a table (a header per column, a row per address with a cell per column, at most one row and "+1 more", the empty slot for contact 20) |
+| `TreeEditorServerTest` | the tree editor's server side over GraphQL (phase 1b-6), each test in its own editor session restored afterwards: an insert with the kind's required values passes (a Text, a Field, an Icon, an Action) and one without them is refused, an Action in a renderer is refused (phase 3-7); an Action goes into a table's actions slot and an Input there is refused (phase 3-8); `entityRenderers.tree`; `insertConfigNode` at a position and into an empty slot; `moveConfigNode` renumbers the siblings, goes into a Group's content slot and out of a slot; an Input moves inside `addressForm`'s content slot but not out of it; a new Input starts editable; the structure rules refuse and write nothing; the first tree step of a converted renderer (an insert into `addressCaption`, a rename in its tree) deletes its template in the same change and undo brings it back, and a renderer with a tree keeps its entity type; rename and copy carry the derived codes; a step on an older version is refused; undo, redo, "changed since" and restore; the end of a session drops its undo log |
 | `FormDesignerServerTest` | the server part of the graphical form designer over GraphQL, each changing test in its own editor session restored afterwards: `bindingProposals` for a form (bound fields, labels, the editor guess `YEAR_PICKER` / `RADIO_GROUP` / `INPUT_EMAIL`, the reverse links with entity, forms and suggested columns) and its refusal of a form of another entity; `configUses` (the uses of `addressForm`, `isOrganisation`, `countryCaption`, and the 14 reload entries naming `kind` in `contactForm`); `records` labelled by `contactName` or `#id` for `PHONE_NUMBER`; a Table with its columns inserted in one step and taken back by one undo; a refused child refuses the whole insert; a new Input's label from its field name; a renamed form renames its content slot; a column added to a stored Table and moved in its list, one step each, and refused in another Table; a new form with its entity and content slot in one step |
 | `SessionDataNotDumpedTest` | the dump holds the editor's session tables (`V0074`) but none of their rows |
 | `RendererTemplateLockTest` | a converted renderer's template is locked: through GraphQL the field `hasTree` is true for `addressCaption` (converted by `V0071`) and false for a renderer added at runtime (`rtl…`, removed afterwards); a change of `addressCaption`'s template is refused as a BAD_REQUEST with the hint "converted; edit it in the tree" on five write paths (`updateEntityRenderer`, `setAppConfigChildValues` with a new and with an empty template, `updateAppConfigNode` and `deleteAppConfigNode` of the template row) and nothing is written; the same template again still saves; the new renderer's template stays editable |
