@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 54ee133
+  cyrodracs_demo: a1333fd
 ---
 
 # Tests
@@ -119,7 +119,7 @@ its visibility by its code and again on a change of a field in its
 reload entries, and a hidden Group saves the field empty. `FormEditingInTheSlotTest`
 checks that an Input or Table added under a form goes into its content
 slot (created for a new form), that a copied form renames its slot and
-that renames and deletes reach the reload entries of tables too.
+that renames and deletes reach the reload entries of tables and Groups too.
 `FormTreeTransportTest` compares every form's tree (`dataForms.tree`) with
 the server's element index and checks that the flat list
 `dataForms.elements` is gone.
@@ -144,7 +144,8 @@ the wizard form `tContactWizard` (a contact's kind and last name, then a
 FormRef of `phoneNumberForm`, at least 1) with the Wizard.
 `TestConfigurationTests` checks the
 rows: present, every expression compiles, every form and list opens, and
-only the two config issues they are meant to raise.
+only the config issues they are meant to raise (two, and `TWO_WRITERS`
+for `tFormRefs`, whose two FormRefs edit the same link).
 
 ## Framework tests in the demo
 
@@ -157,8 +158,9 @@ like an application's, it switches the framework on with
 setting. In the demo: `AppInfoQueryTest`,
 `ExpressionImportsQueryTest`, `SchemaFrameworkOnlyTest`,
 `ConfigKindsQueryTest` (the query `configKinds` answers the kind
-`EntityRenderer` with its properties and its relation to `SortField`; it
-skips itself on a framework that has no such query),
+`EntityRenderer` with its properties and its relation to `SortField`, and
+every place says what it holds; it skips itself on a framework that has
+no such query),
 `EnableCyrodracsAloneTest` (in `sciens.enablecheck`, a boot class outside
 both packages), and the framework halves of nine tests that photracs
 keeps an app-side guard of (in `photracs.guards`):
@@ -172,7 +174,7 @@ keeps an app-side guard of (in `photracs.guards`):
 | `MigrationsAppliedTest` | the ledger of the database built from the dump matches the `V` scripts; the `V` folder rules; the runner without an app folder agrees and refuses a ledger row without a file; the runner applies `V0067` without photracs' script 0066, on old and on new type rows, with the file's sha256 in the ledger |
 | `SchemaDriftTest` | every mapped table and column, index and unique constraint is in the dump |
 | `SeederTypesMatchSnapshotTest` | the type seeder adds no type to a fresh build of the dump; the type rows the framework's annotated classes describe (metamodel) are in the dump exactly (skipped on a framework release without the metamodel) |
-| `StoredExpressionsCompileTest` | every expression of the demo and the test-only configuration compiles (the demo's 24 snippets and 7 classes, the test configuration's 5 and 2); an unknown getter does not; only the two intended config issues (the playground renderers' 27 `NOT_DRAWN_YET` warnings are gone since the places draw the trees; `demo.PlaygroundRenderers` expects 0) |
+| `StoredExpressionsCompileTest` | every expression of the demo and the test-only configuration compiles (the demo's 24 snippets and 7 classes, the test configuration's 5 and 2); an unknown getter does not; only the intended config issues (the two of the test configuration and its `TWO_WRITERS`; the playground renderers' 27 `NOT_DRAWN_YET` warnings are gone since the places draw the trees; `demo.PlaygroundRenderers` expects 0) |
 | `TestDatabaseSessionTest` | the run works on a fresh build of the dump with the test-only configuration; the dump holds no test rows |
 
 Tests written for the demo (no photracs counterpart), on its model and
@@ -201,7 +203,10 @@ forms:
 | `WizardTest` | a Wizard of Steps, through GraphQL: `newEventWizard` is one Wizard of three Steps with copies of eventForm's Inputs, after Finish eventForm, the add form of the list `events` (rows still open in eventForm), without findings; Finish saves the values of every step in one save, a refused one (a date not in the year) writes nothing; `tContactWizard` saves the contact and its phones in one transaction and refuses without a phone or with a phone that has a message; an Input inserted or moved beside the Wizard and a Wizard put into `eventForm` are refused (`WIZARD_NOT_ALONE`), so are a Step outside a Wizard and an Input in a Wizard; a new Step in the Wizard passes |
 | `TableSlotsTest` | a table's slots and an Each shown as a table: the tree of every table carries its actions slots from its flags (`contactForm`'s `addresses`: Add; Edit and Delete; `members` without Add; the read-only `registrations` empty), the test form `tTableSlots` adds its stored extra Add and "Open" after the framework's (its Delete is off); the evaluation answers its title, empty and footer slots; a delete of its rows is refused; the render query draws the test renderer `tAddressTable` as a table (a header per column, a row per address with a cell per column, at most one row and "+1 more", the empty slot for contact 20) |
 | `TreeEditorServerTest` | the tree editor's server side over GraphQL, each test in its own editor session restored afterwards: an insert with the kind's required values passes (a Text, a Field, an Icon, an Action) and one without them is refused, an Action in a renderer is refused; an Action goes into a table's actions slot and an Input there is refused; `contactForm`'s Tabs takes a Tab with its label whose content takes an Input, an Input in a Tabs and a Tab outside one are refused; a Group holding an Input moved into an Alert's content is refused ("would no longer be drawn here") and into a Tab's content allowed; `entityRenderers.tree`; `insertConfigNode` at a position and into an empty slot; `moveConfigNode` renumbers the siblings, goes into a Group's content slot and out of a slot; an Input moves inside `addressForm`'s content slot but not out of it; a new Input starts editable; the structure rules refuse and write nothing; a renderer added at runtime has no tree and takes its first piece by an insert into the renderer itself, and a renderer with a tree keeps its entity type; rename and copy carry the derived codes; a step on an older version is refused; undo, redo, "changed since" and restore; the end of a session drops its undo log |
-| `FormDesignerServerTest` | the server part of the graphical form designer over GraphQL, each changing test in its own editor session restored afterwards: `bindingProposals` for a form (bound fields, labels, the editor guess `YEAR_PICKER` / `RADIO_GROUP` / `INPUT_EMAIL`, the reverse links with entity, forms and suggested columns) and its refusal of a form of another entity; `configUses` (the uses of `addressForm`, `isOrganisation`, `countryCaption`, and the 14 reload entries naming `kind` in `contactForm`); `records` labelled by `contactName` or `#id` for `PHONE_NUMBER`; a Table with its columns inserted in one step and taken back by one undo; a refused child refuses the whole insert; a new Input's label from its field name; a renamed form renames its content slot; a column added to a stored Table and moved in its list, one step each, and refused in another Table; a new form with its entity and content slot in one step |
+| `FormDesignerServerTest` | the server part of the graphical form designer over GraphQL, each changing test in its own editor session restored afterwards: `bindingProposals` for a form (bound fields, labels, the editor guess `YEAR_PICKER` / `RADIO_GROUP` / `INPUT_EMAIL`, the reverse links with entity, forms and suggested columns) and its refusal of a form of another entity; `configUses` (the uses of `addressForm`, `isOrganisation`, `countryCaption`, and the 14 reload entries naming `kind` in `contactForm`); `records` labelled by `contactName` or `#id` for `PHONE_NUMBER`; a Table with its columns inserted in one step and taken back by one undo; a refused child refuses the whole insert; a new Input's label from its field name; a renamed form renames its content slot; a column added to a stored Table and moved in its list, one step each, and refused in another Table; a new form with its entity and content slot in one step; display pieces count as bound, `edited` only for an Input, the row form by the rule (`suggestedByRule`); the undo steps name their form; a copy without a code takes the smallest free number; `configChoices` |
+| `StepHurtTest` | the visibility question of the form designer (`recordsAStepWouldHurt`): moving a test Input on `email` into a Group with the rule `isOrganisation` would empty the email of 25 persons (example "Berger, Anna"); a target without a rule and a field that has the rule already ask nothing; a container's new rule and an add ask the same; a second piece on `email` that stays shown loses nothing |
+| `TwoWritersSaveTest` | one field, one writer: two Inputs on `email` in `contactOverviewForm` (one in a Group for organisations): for an organisation the first shown writes and the evaluation names it in `writtenBy`; for a person the hidden one neither writes nor empties; a value only the other sent changes nothing; the warning `TWO_WRITERS` |
+| `KindChangeTest` | a Table to inline forms and back (`configKindChange`, `changeConfigNodeKind`): `phones` becomes a table ("at most 3" removed, no columns, editable) and comes back by undo; `addresses` names its 6 columns, the list `allAddresses` and addressForm's table `employees`; `members`, `citizens` and `registrations` are refused with their reasons |
 | `SessionDataNotDumpedTest` | the dump holds the editor's session tables (`V0074`) but none of their rows |
 
 The framework's Spring tests that photracs ran on the camera model moved

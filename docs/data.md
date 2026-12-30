@@ -11,8 +11,8 @@ covers:
     - tools/make-pictures.py
     - src/main/java/demo/web/PictureConfig.java
 verified:
-  cyrodracs: 6b9234c
-  cyrodracs_demo: 54ee133
+  cyrodracs: df9eddf
+  cyrodracs_demo: a1333fd
 ---
 
 # The database dump
@@ -162,8 +162,9 @@ order, so the order did not change.
 
 A row added through the Config editor of the app goes to the end of its
 list: it gets the next position, and rows of that parent without a position
-get theirs first, so nothing that was shown moves. The editor cannot move a
-row yet. To put a new element in the middle of a form (such as the
+get theirs first, so nothing that was shown moves. The tree editor and
+the form designer move the pieces of forms and renderers; other rows,
+such as menu entries, cannot be moved there. To put a new element in the middle of a form (such as the
 contact's `birthDate` after `lastName`), give it the position after the
 row it follows and shift the positions behind it by one; the ids need not
 change. A row a script writes without a position stays behind the
