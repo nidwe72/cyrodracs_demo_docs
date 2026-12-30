@@ -33,7 +33,7 @@ are the dump.
   administrators, the limits page (see {doc}`limits`), the groups
   **Contacts** and **Events**, each with its filter examples, and
   **Master data**; 21 lists and 4 static pages in all. Every place draws
-  a renderer by its tree (phase 1b-8). Six renderers still have a template
+  a renderer by its tree. Six renderers still have a template
   and the same text as a tree of pieces beside it (converted; the first
   change in the tree deletes the template). The others are trees only:
   the list widgets `eventWithOrganiser` (the registrations list's event
@@ -52,7 +52,7 @@ are the dump.
   holds renderer pieces itself: an Alert on `note`, a Badge on `kind`, a
   StatusDot on `active` ("active" / "inactive"), a Chip on
   `nationality.name`, a Group card with the name, and one input field,
-  `website`. The wizard form `newEventWizard` (phase 3-11) asks for a new
+  `website`. The wizard form `newEventWizard` asks for a new
   event in three steps (series and year; date, times and venue; capacity,
   price and description; the Inputs are copies of `eventForm`'s with their
   rules) and opens `eventForm` after Finish; the list **Events** opens it

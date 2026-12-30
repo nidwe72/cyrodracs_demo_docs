@@ -107,8 +107,7 @@ show every level; the test list `tLevel5` on level 6 is in the menu
 Gap 16 ("two new records that break a unique rule together are not
 caught before the database sees them") is closed: it does not occur.
 `UniqueConstraintSaveTest` shows that two pending records of one save that
-break a unique rule together are refused (see {doc}`tests`), so phase DF3
-took it off the limits page and this page. The other gaps keep their
+break a unique rule together are refused (see {doc}`tests`), so it was taken off the limits page and this page. The other gaps keep their
 numbers, so tests and notes that name a gap ("gap 9", "gap 17") stay
 right.
 
