@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 6f8160b
+  cyrodracs_demo: d193862
 ---
 
 # Tests
@@ -72,8 +72,9 @@ is only a default has no row and does not count. A kind without a row
 must be on the test's list `NOT_USED_YET` with the step that gives it its
 first real place; an entry whose kind has rows by now fails too, so the
 list only shrinks. Today the list holds GridLayout (a demo form with
-columns), Image (a picture field), FormTitle (a form title of display
-pieces; no demo form has one) and ContextBinding (no source does anything with one yet). The
+columns), FormTitle (a form title of display pieces; no demo form has
+one) and ContextBinding (no source does anything with one yet); Image
+left it with the contact's picture (phase RIMG). The
 slots the framework fills, FormMessage and FormActions, never have a row
 and are left out, with the reason in the test. The test prints the kinds
 with their row counts.
@@ -81,15 +82,15 @@ with their row counts.
 Since the framework's script `V0073` the demo's forms are stored as
 trees (each with a content slot that holds its fields and tables).
 `FormsLoadAsBeforeTest` checks that they load as the flat forms did
-before: the element lists of all 18 forms the goldens know (103
+before: the element lists of all 18 forms the goldens know (104
 elements, the dump plus the test-only configuration; the five display
 elements of `contactOverviewForm` are renderer pieces since the
 framework's script `V0076`; the later test forms `tActions`,
 `tTableSlots`, `tPhones`, `tFormRefs` and `tContactWizard` and the
 demo's wizard form `newEventWizard` (phase 3-11) are left out, and so are the table flags `allowEdit` and
 `allowDelete` and the FormRef link of a derived element that came after the goldens; since phase 3-10
-`contactForm.phones` is a FormRef, so its four columns and its Editable row left the goldens, changed
-by hand on purpose)
+`contactForm.phones` is a FormRef, so its four columns and its Editable row left the goldens, and since
+phase RIMG `contactForm` has the input field `picture`, both changed by hand on purpose)
 are compared field by field, node ids included, with the file `src/test/resources/form-structure-goldens.txt`,
 taken by the old hand-written builder on the flat database (on a flat
 database the test still compares old and new builder directly).
@@ -102,6 +103,16 @@ forms written after the goldens).
 what each shows for every contact (label, text, tone, whether anything is
 drawn), read from the evaluation's filled trees, equals what the old
 display elements showed, against `display-pieces-goldens.txt`.
+`PicturesTest` checks the contacts' pictures: the six paths in
+`CONTACT.picture` and their files (each under 4 KB), the backend serving
+`/pictures/contact-11.png` as a PNG open to the web app's origin (a
+missing file gives 404), `contactForm`'s Image `avatar` filled by the
+evaluation with the checked URL, size, shape and fit (hidden for a
+contact without a picture; an `http:` address keeps its node without a
+URL, so the web app draws the placeholder), and an Image standing where
+display pieces stand: in a Step's content, inside a Group moved from one
+step to another, never directly in a Wizard (through GraphQL, the edit
+session restored afterwards).
 `FormContainersTest` wraps `website` in a Group with a path rule (rows
 removed afterwards): the Group holds the field, the evaluation answers
 its visibility by its code and again on a change of a field in its

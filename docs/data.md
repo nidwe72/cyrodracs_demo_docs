@@ -8,9 +8,11 @@ covers:
     - db/demo-db.sh
     - db/demo.sql
     - dev-app.sh
+    - tools/make-pictures.py
+    - src/main/java/demo/web/PictureConfig.java
 verified:
   cyrodracs: 3b3d598
-  cyrodracs_demo: 6f8160b
+  cyrodracs_demo: d193862
 ---
 
 # The database dump
@@ -55,6 +57,19 @@ are the dump.
   price and description; the Inputs are copies of `eventForm`'s with their
   rules) and opens `eventForm` after Finish; the list **Events** opens it
   for "+ Add" (its `addFormRef`), a row still opens in `eventForm`.
+  `contactForm`'s Details tab starts with the contact's picture, an Image
+  piece `avatar` on `picture` (96 px, a circle; nothing for a contact
+  without a picture), and edits the address in the input field
+  **Picture URL**.
+- **Pictures:** six contacts (1, 7, 9, 11, 12, 13) have a picture, the
+  relative path `/pictures/contact-<id>.png` in `CONTACT.picture`. The
+  files are generated placeholders, not photos: the initials in white on
+  a coloured square, 192 × 192 px, under 1.1 KB each, written by
+  `cyrodracs_demo/tools/make-pictures.py` into
+  `src/main/resources/static/pictures/`. The demo backend serves them
+  under `/pictures/` (Spring Boot's static files, open to every origin
+  like `/graphql`, `demo.web.PictureConfig`); the web app loads a relative
+  path from the backend, not from its own server.
 - **Seed**, written by hand: all 249 ISO countries, 10 organisations and 30
   persons, 45 addresses, 30 phone numbers, 6 tags, 25 employments, 4 event
   series with 8 events and 40 registrations.

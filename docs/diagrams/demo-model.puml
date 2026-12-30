@@ -18,6 +18,7 @@ class Contact {
   newsletter : Boolean
   active : Boolean
   note : String
+  picture : String
   createdAt : LocalDateTime
 }
 

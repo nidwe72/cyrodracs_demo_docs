@@ -3,7 +3,7 @@ covers:
   cyrodracs_demo:
     - src/main/java/demo/model
 verified:
-  cyrodracs_demo: 8ccfa15
+  cyrodracs_demo: d193862
 ---
 
 # The model
@@ -25,7 +25,10 @@ with the model.
   `ContactKind`). A person has a first and a last name, a birth date and a
   nationality (a `Country`); an organisation has an organisation name, a
   founding and a closing year and a website. Both have an e-mail, the flags
-  `newsletter` and `active`, a note and the creation time `createdAt`. The
+  `newsletter` and `active`, a note, a `picture` (the address of a photo
+  or logo, a relative path of the demo backend such as
+  `/pictures/contact-11.png`; see {doc}`data`) and the creation time
+  `createdAt`. The
   shown `name` is filled from the kind's fields ("Berger, Anna"). An
   organisation can be part of another (`partOf`, a contact of the same
   class); a rule refuses circles.
