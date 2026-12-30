@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: cca5258
+  cyrodracs_demo: 9b224ce
 ---
 
 # Tests
@@ -71,10 +71,10 @@ fresh build of the dump plus the test-only configuration). A layout that
 is only a default has no row and does not count. A kind without a row
 must be on the test's list `NOT_USED_YET` with the step that gives it its
 first real place; an entry whose kind has rows by now fails too, so the
-list only shrinks. Today the list holds GridLayout (a demo form with
-columns), FormTitle (a form title of display pieces; no demo form has
-one) and ContextBinding (no source does anything with one yet); Image
-left it with the contact's picture (phase RIMG). The
+list only shrinks. Today the list holds only ContextBinding (no source
+does anything with one yet); Image left it with the contact's picture,
+GridLayout and FormTitle with `eventForm`'s title and its date and time
+fields in two columns. The
 slots the framework fills, FormMessage and FormActions, never have a row
 and are left out, with the reason in the test. The test prints the kinds
 with their row counts.
@@ -337,7 +337,8 @@ phone under the new contact; the test deletes both again so the walk-through
 sees the seed unchanged. `WizardFlowTest` adds an event through the
 wizard of the list Events: Next on step 2 with an end before the start is
 refused by the server rule and marks the step, a visited step opens from
-the step bar, the last step shows the summary, Finish saves and opens the
+the step bar, another year chosen there empties the date and step 2
+shows it empty (the times stay), the last step shows the summary, Finish saves and opens the
 new event in eventForm (deleted again); it uses the wizard's raw test ids,
 since the release check compiles it on the released testkit. Since the library builds the menu from
 the flat list of view nodes (gap 19 closed), the walk-through also walks

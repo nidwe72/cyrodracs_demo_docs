@@ -6,7 +6,7 @@ covers:
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
     - src/test/java/sciens/cyrodracs/appconfig/LabelRenderingTest.java
 verified:
-  cyrodracs_demo: d193862
+  cyrodracs_demo: 9b224ce
 ---
 
 # Known limits
@@ -14,15 +14,15 @@ verified:
 The demo shows what the framework can do, and also where it stops today.
 Its menu has a page "What the framework does not do (yet)" (code `limits`)
 that lists the known gaps; the text lives in the dump `db/demo.sql`, and
-`SeedTests` checks that it holds 10 numbered gaps (1 to 17 without 1, 5,
-7, 11, 13, 15 and 16; 18 and 19 are closed too).
+`SeedTests` checks that it holds 9 numbered gaps (1 to 17 without 1, 2,
+5, 7, 11, 13, 15 and 16; 18 and 19 are closed too).
 This page repeats the list.
 Tests that pin a gap say so ("pins gap N"), so they fail, and explain
 themselves, once it is fixed.
 
 <!-- gap 1 is closed; the numbers stay -->
 
-2. Labels on forms are the element codes: there is no label field yet, so the codes are short words.
+<!-- gap 2 is closed; the numbers stay -->
 3. Multiple selections (MULTI_SELECT, CHECKBOX_GROUP) have no options and cannot bind to a collection.
 4. The date range picker binds to one text field, not to a from and a to attribute.
 
@@ -61,6 +61,11 @@ tree), without HTML escaping, so Berger & Söhne shows as it is and a
 template may use a method such as a contact's `displayName`; `LabelRenderingTest` shows it in every place a label appears
 (see {doc}`tests`). Gap 17 changed with them: a circle no longer breaks
 labels, what stays is that the framework does not forbid one.
+
+Gap 2 ("labels on forms are the element codes") is fixed: an input
+field has a label of its own, stored with the field, and the form shows
+it; a field without one still shows its code. The contact form's field
+for the picture's address is labelled Picture URL.
 
 Gaps 5 ("a list value in a filter gives an empty filter") and 15 ("a
 framework migration script can wait for an application script the demo

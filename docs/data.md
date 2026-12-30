@@ -12,7 +12,7 @@ covers:
     - src/main/java/demo/web/PictureConfig.java
 verified:
   cyrodracs: 3b3d598
-  cyrodracs_demo: d193862
+  cyrodracs_demo: 9b224ce
 ---
 
 # The database dump
@@ -57,6 +57,11 @@ are the dump.
   price and description; the Inputs are copies of `eventForm`'s with their
   rules) and opens `eventForm` after Finish; the list **Events** opens it
   for "+ Add" (its `addFormRef`), a row still opens in `eventForm`.
+  `eventForm` has the form title "Event" (a FormTitle with a Literal; the
+  web app does not draw a form's title yet) and
+  shows year and date, start and end in two columns: a Box `when_grid`
+  with a GridLayout of 2 columns (one column on a narrow screen, the
+  default of `columnsWhenCompact`).
   `contactForm`'s Details tab starts with the contact's picture, an Image
   piece `avatar` on `picture` (96 px, a circle; nothing for a contact
   without a picture), and edits the address in the input field
