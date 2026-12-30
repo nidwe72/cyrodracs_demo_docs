@@ -9,8 +9,8 @@ covers:
     - db/demo.sql
     - dev-app.sh
 verified:
-  cyrodracs: b003ce3
-  cyrodracs_demo: 0684eaf
+  cyrodracs: 3b3d598
+  cyrodracs_demo: 6f8160b
 ---
 
 # The database dump
@@ -26,7 +26,7 @@ are the dump.
 - **Schema:** the ten entity tables (see {doc}`model`) with the unique
   indexes of their unique rules, the framework's tables and the
   configuration types.
-- **Configuration:** 11 forms, 22 entity providers, 13 renderers, 32
+- **Configuration:** 12 forms, 22 entity providers, 13 renderers, 32
   expressions, and the menu: a welcome page with a short tour for
   administrators, the limits page (see {doc}`limits`), the groups
   **Contacts** and **Events**, each with its filter examples, and
@@ -50,7 +50,11 @@ are the dump.
   holds renderer pieces itself: an Alert on `note`, a Badge on `kind`, a
   StatusDot on `active` ("active" / "inactive"), a Chip on
   `nationality.name`, a Group card with the name, and one input field,
-  `website`.
+  `website`. The wizard form `newEventWizard` (phase 3-11) asks for a new
+  event in three steps (series and year; date, times and venue; capacity,
+  price and description; the Inputs are copies of `eventForm`'s with their
+  rules) and opens `eventForm` after Finish; the list **Events** opens it
+  for "+ Add" (its `addFormRef`), a row still opens in `eventForm`.
 - **Seed**, written by hand: all 249 ISO countries, 10 organisations and 30
   persons, 45 addresses, 30 phone numbers, 6 tags, 25 employments, 4 event
   series with 8 events and 40 registrations.

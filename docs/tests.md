@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: ecb7850
+  cyrodracs_demo: 6f8160b
 ---
 
 # Tests
@@ -85,7 +85,8 @@ before: the element lists of all 18 forms the goldens know (103
 elements, the dump plus the test-only configuration; the five display
 elements of `contactOverviewForm` are renderer pieces since the
 framework's script `V0076`; the later test forms `tActions`,
-`tTableSlots`, `tPhones` and `tFormRefs` are left out, and so are the table flags `allowEdit` and
+`tTableSlots`, `tPhones`, `tFormRefs` and `tContactWizard` and the
+demo's wizard form `newEventWizard` (phase 3-11) are left out, and so are the table flags `allowEdit` and
 `allowDelete` and the FormRef link of a derived element that came after the goldens; since phase 3-10
 `contactForm.phones` is a FormRef, so its four columns and its Editable row left the goldens, changed
 by hand on purpose)
@@ -128,7 +129,9 @@ applied); a third, `tAddressTable`, is a tree only (a contact's addresses
 as an Each shown as a table). The forms `tPhones` (contactForm's phone
 table as it was before phase 3-10) and `tFormRefs` (two FormRefs of
 `phoneNumberForm` on one link, one at most 2 and shown with the
-newsletter, one at least 1 and shown without it) came with 3-10.
+newsletter, one at least 1 and shown without it) came with 3-10, the
+wizard form `tContactWizard` (a contact's kind and last name, then a
+FormRef of `phoneNumberForm`, at least 1) with 3-11.
 `TestConfigurationTests` checks the
 rows: present, every expression compiles, every form and list opens, and
 only the two config issues they are meant to raise.
@@ -186,6 +189,7 @@ forms:
 | `WriteByDescriptorTest` | the config editor's writes on renderer rows of the playground renderer `contactTagChip` (rolled back): pieces fit below a renderer and an optional group but not below a form or a leaf, new pieces come last in their list, a copy comes right after the original with new codes for the pieces inside and keeps the positions below it, rows a script wrote without a position keep their place, `false` for a rule's `negate` (its default) is stored as no row, the search fields of a renderer are replaced as a whole and in order, other lists are still refused as one value (skipped on a framework release without the renderer classes) |
 | `FormActionsTest` | a form's buttons from its flags (phase 3-7): every demo form's tree carries the actions slot with only its Save; the test form `tActions` (Delete on) has Save and Delete, in that order, and its stored Action (in a Box, which the form view draws itself) travels with type, label and style; the flags written with `setAppConfigChildValues` as the editor's form panel does (Save off leaves no action); the checker finds nothing in the test form |
 | `FormRefTest` | FormRef, one form inside another (phase 3-10), through GraphQL: `contactForm.phones` is a FormRef (a derived GRID element with row form `phoneNumberForm`, link `contact`, no columns; the tree says `max` 3) without findings; new, changed and removed children of the test form `tFormRefs` are written with the contact in one save, a refused save writes nothing (not the contact either); `contactForm` takes a third phone of contact 1 and refuses a fourth; max 2 and min 1 (stored children counted) are checked before the save; a hidden FormRef keeps its children; a stored child of another contact is refused; a form must not embed itself through a chain (the insert and the property save are refused, the move by the structure rule); the warnings `FORM_REF_LIMITS` and `FORM_REF_ONE_NOT_UNIQUE` |
+| `WizardTest` | a Wizard of Steps (phase 3-11), through GraphQL: `newEventWizard` is one Wizard of three Steps with copies of eventForm's Inputs, after Finish eventForm, the add form of the list `events` (rows still open in eventForm), without findings; Finish saves the values of every step in one save, a refused one (a date not in the year) writes nothing; `tContactWizard` saves the contact and its phones in one transaction and refuses without a phone or with a phone that has a message; an Input inserted or moved beside the Wizard and a Wizard put into `eventForm` are refused (`WIZARD_NOT_ALONE`), so are a Step outside a Wizard and an Input in a Wizard; a new Step in the Wizard passes |
 | `TableSlotsTest` | a table's slots and an Each shown as a table (phase 3-8): the tree of every table carries its actions slots from its flags (`contactForm`'s `addresses`: Add; Edit and Delete; `members` without Add; the read-only `registrations` empty), the test form `tTableSlots` adds its stored extra Add and "Open" after the framework's (its Delete is off); the evaluation answers its title, empty and footer slots; a delete of its rows is refused; the render query draws the test renderer `tAddressTable` as a table (a header per column, a row per address with a cell per column, at most one row and "+1 more", the empty slot for contact 20) |
 | `TreeEditorServerTest` | the tree editor's server side over GraphQL (phase 1b-6), each test in its own editor session restored afterwards: an insert with the kind's required values passes (a Text, a Field, an Icon, an Action) and one without them is refused, an Action in a renderer is refused (phase 3-7); an Action goes into a table's actions slot and an Input there is refused (phase 3-8); `contactForm`'s Tabs takes a Tab with its label whose content takes an Input, an Input in a Tabs and a Tab outside one are refused; a Group holding an Input moved into an Alert's content is refused ("would no longer be drawn here") and into a Tab's content allowed (phase 3-9); `entityRenderers.tree`; `insertConfigNode` at a position and into an empty slot; `moveConfigNode` renumbers the siblings, goes into a Group's content slot and out of a slot; an Input moves inside `addressForm`'s content slot but not out of it; a new Input starts editable; the structure rules refuse and write nothing; the first tree step of a converted renderer (an insert into `addressCaption`, a rename in its tree) deletes its template in the same change and undo brings it back, and a renderer with a tree keeps its entity type; rename and copy carry the derived codes; a step on an older version is refused; undo, redo, "changed since" and restore; the end of a session drops its undo log |
 | `FormDesignerServerTest` | the server part of the graphical form designer over GraphQL, each changing test in its own editor session restored afterwards: `bindingProposals` for a form (bound fields, labels, the editor guess `YEAR_PICKER` / `RADIO_GROUP` / `INPUT_EMAIL`, the reverse links with entity, forms and suggested columns) and its refusal of a form of another entity; `configUses` (the uses of `addressForm`, `isOrganisation`, `countryCaption`, and the 14 reload entries naming `kind` in `contactForm`); `records` labelled by `contactName` or `#id` for `PHONE_NUMBER`; a Table with its columns inserted in one step and taken back by one undo; a refused child refuses the whole insert; a new Input's label from its field name; a renamed form renames its content slot; a column added to a stored Table and moved in its list, one step each, and refused in another Table; a new form with its entity and content slot in one step |
@@ -311,7 +315,12 @@ and the like) and saves with `EntityForm.save`. `PendingChildRowTest` adds a pho
 ("Add", the child's form `form.contactForm.phones.0`), where it waits
 unsaved until the contact is saved with it; then the backend holds the
 phone under the new contact; the test deletes both again so the walk-through
-sees the seed unchanged. Since the library builds the menu from
+sees the seed unchanged. `WizardFlowTest` adds an event through the
+wizard of the list Events: Next on step 2 with an end before the start is
+refused by the server rule and marks the step, a visited step opens from
+the step bar, the last step shows the summary, Finish saves and opens the
+new event in eventForm (deleted again); it uses the wizard's raw test ids,
+since the release check compiles it on the released testkit. Since the library builds the menu from
 the flat list of view nodes (gap 19 closed), the walk-through also walks
 `tLevel5`. `ConfigEditorCodedFormTest` opens the config editor on a
 list's sort field, drawn from the library's coded form
