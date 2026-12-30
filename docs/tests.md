@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 54ce458
+  cyrodracs_demo: c0a8a85
 ---
 
 # Tests
@@ -257,7 +257,7 @@ but in a folder of the backend repo: `cyrodracs_demo/ui-tests/`. It is a
 Maven project of its own (not a module of the demo's `pom.xml`, so
 `./mvnw test` in the demo never starts a browser) on the framework's UI
 testkit `cyrodracs-testkit`, the same release as the backend and the web
-app (`v0.7.0`); locally its own private switch
+app (`v0.9.0`); locally its own private switch
 `ui-tests/.mvn/maven.config`, which `tools/ensure-framework.sh` writes
 together with the demo's, points it at the testkit installed from
 `../cyrodracs`.
