@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 9b224ce
+  cyrodracs_demo: 54ce458
 ---
 
 # Tests
@@ -316,7 +316,7 @@ with `INPUT_EMAIL`, label "Email", editable; the Preview draws the form
 for "Donau Software GmbH"; Undo takes the Input back), `FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
 TOGGLE, SLIDER, RATING, DATE_PICKER, TIME_PICKER and DATE_TIME_PICKER,
 also locked; each changed on a record of the seed, saved, and checked in
-what the backend stored; a time before the start is refused; a new form
+what the backend stored; eventForm shows its title "Event"; a time before the start is refused; a new form
 starts with the entity's defaults, Active ticked and the slider at 100;
 a tap on the current star clears the rating and saves it empty) and
 `WalkThroughTest`, the
