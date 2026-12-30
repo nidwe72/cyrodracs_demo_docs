@@ -62,6 +62,13 @@ renderer pieces of the dump's playground renderers `contactCard`,
 `contactTagChip` and `eventWithOrganiserGroup` (cards, alerts, chips,
 icons, label columns).
 
+```{figure} screenshots/renderer-playground.png
+:alt: The renderer playground: selects for the renderer contactCard and the record Austrian Chess Federation, the context page; below, the drawn card with an icon, the name, a titled box with founded, website, e-mail and part of, a chip Partner, and the plain text.
+:width: 100%
+
+The renderer playground with `contactCard` and the first contact.
+```
+
 ## Framework version and the private switches
 
 The demo finds the framework exactly as photracs does (framework docs,

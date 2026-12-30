@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: d193862
+  cyrodracs_demo: cca5258
 ---
 
 # Tests
@@ -268,6 +268,7 @@ cyrodracs_demo/ui-tests/run.sh -- WalkThroughTest # only one class
 cyrodracs_demo/ui-tests/run.sh --help             # options (--rebuild, --keep-running, --headed, …)
 cyrodracs_demo/ui-tests/run.sh --build-only       # build what changed, then exit
 cyrodracs_demo/ui-tests/run.sh --no-build         # test without building
+cyrodracs_demo/ui-tests/run.sh --guide-shots -- GuideScreenshotsTest   # the guides' screenshots
 ```
 
 `--build-only` and `--no-build` split building and testing; with
@@ -298,6 +299,13 @@ the chip **Partner**; contact 20 shows **No address yet**; context
 cell draws one line of a cell's height with the same plain text;
 `eventWithOrganiserGroup` for event 7 draws the card **Organiser** and
 **No date yet**; each plain text equals the render query's answer),
+`GuideScreenshotsTest` (only with `run.sh --guide-shots`, else skipped:
+the screenshots of the guides, written into the docs repos'
+`docs/screenshots/`: `contactForm` of Anna Berger with the picture and
+with the tab **Addresses** (the phone cards), the wizard of a new event on
+its first step, after a Next refused by the end time and on the last step
+with the summary, the tree editor and the renderer playground; nothing is
+saved),
 `TreeEditorTest` (the configuration editor's tree editor: a piece of
 `eventWithOrganiserGroup` moves down with Alt+↓, saved at once, and Undo
 puts it back; the converted renderer `contactName` shows the hint
