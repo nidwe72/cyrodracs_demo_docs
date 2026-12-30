@@ -11,8 +11,8 @@ covers:
     - tools/make-pictures.py
     - src/main/java/demo/web/PictureConfig.java
 verified:
-  cyrodracs: 3b3d598
-  cyrodracs_demo: 9b224ce
+  cyrodracs: 6b9234c
+  cyrodracs_demo: 54ee133
 ---
 
 # The database dump
@@ -33,9 +33,8 @@ are the dump.
   administrators, the limits page (see {doc}`limits`), the groups
   **Contacts** and **Events**, each with its filter examples, and
   **Master data**; 21 lists and 4 static pages in all. Every place draws
-  a renderer by its tree. Six renderers still have a template
-  and the same text as a tree of pieces beside it (converted; the first
-  change in the tree deletes the template). The others are trees only:
+  a renderer by its tree; the Mustache templates the first renderers had
+  were converted into trees and are gone. Besides text the trees draw
   the list widgets `eventWithOrganiser` (the registrations list's event
   with an event icon and the price kind as a badge), `contactKindBadge`
   and `contactActiveDot` (the contact list's kind as a badge and active
@@ -157,7 +156,7 @@ table, the entries of the menu and the pieces of a renderer show in that order.
 Only rows that are members of a list (their type is a collection, such as a
 form's elements or a renderer's search fields and pieces) carry a position:
 1, 2, 3 … per parent, one numbering over all such rows of that parent.
-Single values (a label, a binding, a template) and the root leave it empty.
+Single values (a label, a binding) and the root leave it empty.
 The framework's script `V0069` gave the existing rows their positions in id
 order, so the order did not change.
 

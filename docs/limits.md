@@ -6,7 +6,7 @@ covers:
     - src/test/java/sciens/cyrodracs/appconfig/UniqueConstraintSaveTest.java
     - src/test/java/sciens/cyrodracs/appconfig/LabelRenderingTest.java
 verified:
-  cyrodracs_demo: 9b224ce
+  cyrodracs_demo: 54ee133
 ---
 
 # Known limits
@@ -56,9 +56,9 @@ themselves, once it is fixed.
 
 Gaps 1 ("a name with & or ' shows as `&amp;` or `&#39;`") and 13
 ("templates see only stored attributes") are fixed: every label runs on
-the record itself (by its renderer's tree, or its template when it has no
-tree), without HTML escaping, so Berger & Söhne shows as it is and a
-template may use a method such as a contact's `displayName`; `LabelRenderingTest` shows it in every place a label appears
+the record itself (by its renderer's tree), without HTML escaping, so
+Berger & Söhne shows as it is and a Field may name a method such as a
+contact's `displayName`; `LabelRenderingTest` shows it in every place a label appears
 (see {doc}`tests`). Gap 17 changed with them: a circle no longer breaks
 labels, what stays is that the framework does not forbid one.
 
