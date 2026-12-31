@@ -11,8 +11,8 @@ covers:
     - tools/make-pictures.py
     - src/main/java/demo/web/PictureConfig.java
 verified:
-  cyrodracs: df9eddf
-  cyrodracs_demo: a1333fd
+  cyrodracs: ef1b166
+  cyrodracs_demo: 93d77ea
 ---
 
 # The database dump
