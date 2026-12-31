@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 93d77ea
+  cyrodracs_demo: 9a7df7d
 ---
 
 # Tests
@@ -318,14 +318,25 @@ with `INPUT_EMAIL`, label "Email", editable; the Preview draws the form
 for "Donau Software GmbH"; Undo takes the Input back), `FormDesignerD2Test`
 (the designer's screen, 14 tests on `contactOverviewForm`, `contactForm`
 and `eventForm`, each restoring the seed afterwards: fields dragged into a
-group, between groups and across stacked tabs with the canvas scrolling at
-the edge; the visibility question on a move, an add and a container's
+group, between groups and onto another tab's header; the visibility question on a move, an add and a container's
 rule with "Berger, Anna" as example; a list dropped as an editable Table
 without columns and its "chosen for you" row form; a linked value
 `nationality.callingCode` as a display; the red place with its reason; the
 form's flags as ghost buttons; one Undo across forms; a column from a
 linked record with its renderer; the right-click menu with Duplicate,
 Rename and Change to; deleting a container with the pieces inside),
+`FormDesignerD3Test` (the designer's pages, layout and wrap, 20 tests on
+`contactForm`, `contactOverviewForm`, `eventForm` and `newEventWizard`,
+each restoring the seed afterwards: tabs and steps one page at a time;
+Move to tab / step by the menu and by holding a piece over a header; a
+tab's label saved in its panel; the Preview at phone width with the tabs
+as a dropdown and the wizard's "Step 1 of 3"; Ctrl+click and Shift+click
+selections wrapped in a Box, deleted with one undo and moved to a tab as
+one block; wrap greyed for pieces not side by side; a Group's title; the
+organisation fields wrapped in a Group with the rule `isOrganisation` and
+its tidy-up, unwrapped with the rule kept; Unwrap of the Tabs; the span
+handle of `year` and `when_grid` side by side; the height share of
+`members`; a new tab without label and the tabs reordered),
 `FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
 TOGGLE, SLIDER, RATING, DATE_PICKER, TIME_PICKER and DATE_TIME_PICKER,
 also locked; each changed on a record of the seed, saved, and checked in
