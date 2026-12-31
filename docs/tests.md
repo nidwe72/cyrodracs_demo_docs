@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: a1333fd
+  cyrodracs_demo: 48af2e3
 ---
 
 # Tests
@@ -229,7 +229,7 @@ photracs (framework docs, Developer Guide, "Testing").
 | `VisibilityEvaluationEndToEndTest` | `employmentForm.workplace` is hidden without an employer and shows with the employer's addresses as options once one is chosen |
 | `YearPickerTypeTest` | `addressForm.from` is a `YEAR_PICKER` (read, sent over GraphQL), has no range of its own (only `addressFromYearValid` speaks) and saves a whole number |
 | `EnumOptionsTest` | the SELECT `addressForm.type` and the RADIO_GROUP `phoneNumberForm.type` get their enum's constants, other elements none, also over GraphQL |
-| `FormTreeTransportTest` | every form's `dataForms.tree` (version 1, the content slot with its fields) matches its flat `elements`: order, ids, type and binding, flags, row form, columns, the enum options of `phoneNumberForm.type`; the forms query of the released test kit 0.7.0 still runs, a table comes out with the type `GRID` (`contactForm.addresses`); with `-Dform.tree.fixture=<file>` it writes the forms as the library's configuration fragment asks for them, the fixture `test/fixtures/demo_forms.json` of the library, and with `-Dform.evaluation.fixture=<file>` the evaluation answers of `contactOverviewForm` for the contacts 3 and 11 with their filled pieces, the library's `test/fixtures/demo_overview_evaluation.json` |
+| `FormTreeTransportTest` | every form's `dataForms.tree` (version 1, the content slot with its fields) matches its flat `elements`: order, ids, type and binding, flags, row form, columns, the enum options of `phoneNumberForm.type`; the forms query of the released test kit 0.7.0 still runs, a table comes out with the type `GRID` (`contactForm.addresses`); with `-Dform.tree.fixture=<file>` it writes the forms as the library's configuration fragment asks for them, the fixture `test/fixtures/demo_forms.json` of the library, and with `-Dform.evaluation.fixture=<file>` the evaluation answers of `contactOverviewForm` for the contacts 3 and 11 with their filled pieces, the library's `test/fixtures/demo_overview_evaluation.json`, and with `-Dconfig.kinds.fixture=<file>` the kind descriptions (holds, action types, `refersTo`), the library's `test/fixtures/config_kinds.json` |
 | `GridSurfaceResolverTest` | `contactForm.addresses` resolves to `Address` through its provider `allAddresses`, the provider-less `contactForm.phones` to its row form's `PhoneNumber`; wrong form or element codes are refused with their name; the config check variant gives null instead of failing |
 | `GridDataEndToEndTest` | `contactForm.staff` of 9 Donau Software shows its five employments in the provider's order (`fromMonth` descending) with the dotted column `employee.nationality`; an unsaved organisation has no rows |
 | `GridRowFormTest` | `contactForm.members` names `contactForm` with `GridAllowAdd` false, `staff` names `employmentForm`; the provider-less `tPhones.phones` (the test form with contactForm's phone table as it was before its phones became a FormRef) and `eventSeriesForm.events` show their rows sorted by id; a provider of another type than the row form and a table with neither give their warnings (on `tPhones.phones`) |
@@ -314,7 +314,18 @@ puts it back), `FormDesignerTest` (the graphical
 form designer: in the designer of `contactOverviewForm` a click on the
 field `email` and on the place below `website` stores an Input `email`
 with `INPUT_EMAIL`, label "Email", editable; the Preview draws the form
-for "Donau Software GmbH"; Undo takes the Input back), `FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
+for "Donau Software GmbH"; Undo takes the Input back), `FormDesignerD2Test`
+(the designer's screen, 14 tests on `contactOverviewForm`, `contactForm`
+and `eventForm`, each restoring the seed afterwards: fields dragged into a
+group, between groups and across stacked tabs with the canvas scrolling at
+the edge; the visibility question on a move, an add and a container's
+rule with "Berger, Anna" as example; a list dropped as an editable Table
+without columns and its "chosen for you" row form; a linked value
+`nationality.callingCode` as a display; the red place with its reason; the
+form's flags as ghost buttons; one Undo across forms; a column from a
+linked record with its renderer; the right-click menu with Duplicate,
+Rename and Change to; deleting a container with the pieces inside),
+`FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
 TOGGLE, SLIDER, RATING, DATE_PICKER, TIME_PICKER and DATE_TIME_PICKER,
 also locked; each changed on a record of the seed, saved, and checked in
 what the backend stored; eventForm shows its title "Event"; a time before the start is refused; a new form
