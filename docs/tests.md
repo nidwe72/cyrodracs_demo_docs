@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: 3a025f5
+  cyrodracs_demo: 2031a8b
 ---
 
 # Tests
@@ -345,9 +345,11 @@ the open page where nothing else fits, greyed for a Tab beside a Group;
 Ctrl+D on `capacity` and on a wizard step with unique codes; Duplicate for
 this place on `employmentForm`'s `staff`; a dropped select with ⚠ "no
 list" and its lists' hints (`workplace`, `partOf`); the inline forms
-`phones` with their box, their limit in the live app and the question
+`phones` with their box, their limit in the live app, their cards in the
+Preview of "Berger, Anna" ("0664 123 4567") and the question
 "4 contacts … Austrian Chess Federation"; a form that would show itself
-greyed; phoneNumberForm's banner for its four uses; `newEventWizard`'s
+greyed; a double-click on `phones` opening phoneNumberForm with its banner
+for its four uses; Ctrl+C right after the switch to the designer; `newEventWizard`'s
 banner, panel, a step "Notes" and the step-order ⚠; New wizard from
 `eventForm` and `contactForm`),
 `FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
