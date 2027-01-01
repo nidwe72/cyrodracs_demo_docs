@@ -9,7 +9,7 @@ covers:
     - ui-tests/run.sh
     - ui-tests/src/test/java/demo/tests/ui
 verified:
-  cyrodracs_demo: b07eeff
+  cyrodracs_demo: 3a025f5
 ---
 
 # Tests
@@ -338,6 +338,18 @@ organisation fields wrapped in a Group with the rule `isOrganisation` and
 its tidy-up, unwrapped with the rule kept; Unwrap of the Tabs; the span
 handle of `year` and `when_grid` side by side; the height share of
 `members`; a new tab without label and the tabs reordered),
+`FormDesignerD4Test` (the designer's helpers per kind, 19 tests, each
+restoring the seed afterwards: copy and paste from `tagForm` into
+`contactForm` with the "please check" list, a Step and a selection into
+the open page where nothing else fits, greyed for a Tab beside a Group;
+Ctrl+D on `capacity` and on a wizard step with unique codes; Duplicate for
+this place on `employmentForm`'s `staff`; a dropped select with ⚠ "no
+list" and its lists' hints (`workplace`, `partOf`); the inline forms
+`phones` with their box, their limit in the live app and the question
+"4 contacts … Austrian Chess Federation"; a form that would show itself
+greyed; phoneNumberForm's banner for its four uses; `newEventWizard`'s
+banner, panel, a step "Notes" and the step-order ⚠; New wizard from
+`eventForm` and `contactForm`),
 `FormWidgetsTest` (the form widgets only a browser shows: CHECKBOX and
 TOGGLE, SLIDER, RATING, DATE_PICKER, TIME_PICKER and DATE_TIME_PICKER,
 also locked; each changed on a record of the seed, saved, and checked in
